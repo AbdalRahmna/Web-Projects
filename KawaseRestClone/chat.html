@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحادثة - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .chat-page-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .chat-sidebar {
+            width: 350px;
+            border-left: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8fafc;
+        }
+
+        .chat-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-sidebar-header h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            padding: 15px 20px;
+            display: flex;
+            gap: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .chat-item:hover,
+        .chat-item.active {
+            background: #f1f5f9;
+        }
+
+        .chat-item-avatar {
+            position: relative;
+        }
+
+        .chat-item-avatar img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chat-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .chat-item-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .chat-item-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .chat-item-last-msg {
+            font-size: 0.85rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Reuse existing chat interface styles but adjust for full page */
+        .chat-interface-container {
+            height: 100%;
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        .back-to-dashboard {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .back-to-dashboard:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chat-page-container {
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .chat-sidebar {
+                display: none;
+                /* Hide sidebar on mobile in chat view, or implement toggle */
+            }
+
+            .chat-sidebar.active {
+                display: flex;
+                width: 100%;
+                position: absolute;
+                z-index: 20;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-page-container">
+        <!-- Sidebar List -->
+        <aside class="chat-sidebar">
+            <div class="chat-sidebar-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2>الرسائل</h2>
+                    <a href="profile.html" class="back-to-dashboard">
+                        <i class="fas fa-arrow-right"></i> لوحة التحكم
+                    </a>
+                </div>
+                <div class="chat-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="بحث في المحادثات..." onkeyup="filterChatList(this.value)">
+                </div>
+            </div>
+            <div class="chat-filters">
+                <button class="filter-tab active" onclick="filterChatType('all')">الكل</button>
+                <button class="filter-tab" onclick="filterChatType('unread')">غير مقروء</button>
+                <button class="filter-tab" onclick="filterChatType('archived')">مؤرشف</button>
+            </div>
+            <div class="chat-list" id="chatList">
+                <!-- Populated by JS -->
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-interface-container">
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <div class="chat-avatar">
+                            <img src="" alt="Avatar" id="chat-avatar-img">
+                            <span class="status-dot online"></span>
+                        </div>
+                        <div class="chat-user-details">
+                            <h3 id="chat-user-name">اختر محادثة</h3>
+                            <span id="chat-user-role">...</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="icon-btn" onclick="startCall('voice')"><i class="fas fa-phone-alt"></i></button>
+                        <button class="icon-btn" onclick="startCall('video')"><i class="fas fa-video"></i></button>
+                        <div class="dropdown-wrapper" style="position: relative;">
+                            <button class="icon-btn" onclick="toggleChatOptions()"><i
+                                    class="fas fa-ellipsis-v"></i></button>
+                            <div class="chat-options-dropdown" id="chatOptionsDropdown">
+                                <a href="#" onclick="clearChat()"><i class="fas fa-trash-alt"></i> مسح المحادثة</a>
+                                <a href="#" onclick="blockUser()"><i class="fas fa-ban"></i> حظر المستخدم</a>
+                                <a href="#" onclick="reportUser()"><i class="fas fa-flag"></i> إبلاغ عن إساءة</a>
+                                <a href="#" onclick="exportChat()"><i class="fas fa-file-export"></i> تصدير المحادثة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-body" id="chat-body">
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; height: 100%; color: #94a3b8;">
+                        <p>اختر محادثة للبدء</p>
+                    </div>
+                </div>
+
+                <div class="chat-footer">
+                    <button class="attach-btn"><i class="fas fa-paperclip"></i></button>
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="اكتب رسالتك هنا..." id="chat-input">
+                        <button class="emoji-btn" onclick="toggleEmojiPicker()"><i class="far fa-smile"></i></button>
+                        <div class="emoji-picker" id="emojiPicker">
+                            <span onclick="insertEmoji('😊')">😊</span>
+                            <span onclick="insertEmoji('😂')">😂</span>
+                            <span onclick="insertEmoji('👍')">👍</span>
+                            <span onclick="insertEmoji('❤️')">❤️</span>
+                            <span onclick="insertEmoji('🌹')">🌹</span>
+                            <span onclick="insertEmoji('🏗️')">🏗️</span>
+                            <span onclick="insertEmoji('✅')">✅</span>
+                            <span onclick="insertEmoji('💰')">💰</span>
+                            <span onclick="insertEmoji('🤝')">🤝</span>
+                            <span onclick="insertEmoji('📍')">📍</span>
+                            <span onclick="insertEmoji('👋')">👋</span>
+                            <span onclick="insertEmoji('🙏')">🙏</span>
+                            <span onclick="insertEmoji('🎉')">🎉</span>
+                            <span onclick="insertEmoji('🤔')">🤔</span>
+                            <span onclick="insertEmoji('😎')">😎</span>
+                            <span onclick="insertEmoji('😢')">😢</span>
+                        </div>
+                    </div>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Call Modal (Copied from profile.html) -->
+    <div id="callModal" class="modal call-modal">
+        <div class="modal-content call-content">
+            <div class="call-header">
+                <span class="call-status">جاري الاتصال...</span>
+            </div>
+            <div class="call-avatar-container">
+                <img src="" alt="User" id="callAvatar">
+                <div class="pulse-ring"></div>
+            </div>
+            <h3 id="callName">اسم المستخدم</h3>
+            <p id="callType">مكالمة صوتية</p>
+
+            <div class="call-timer" id="callTimer">00:00</div>
+
+            <div class="call-actions">
+                <button class="call-btn mute" onclick="toggleMute(this)"><i class="fas fa-microphone"></i></button>
+                <button class="call-btn end" onclick="endCall()"><i class="fas fa-phone-slash"></i></button>
+                <button class="call-btn speaker" onclick="toggleSpeaker(this)"><i class="fas fa-volume-up"></i></button>
+            </div>
+
+            <div id="videoContainer" class="video-container" style="display: none;">
+                <div class="remote-video"><i class="fas fa-user"></i></div>
+                <div class="local-video"><i class="fas fa-user"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Chat Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userId = urlParams.get('user');
+
+            renderChatList();
+
+            if (userId && chatData[userId]) {
+                openMessageDetails(userId);
+            }
+        });
+
+        function renderChatList() {
+            const list = document.getElementById('chatList');
+            list.innerHTML = '';
+
+            Object.keys(chatData).forEach(key => {
+                const user = chatData[key];
+                const lastMsg = user.messages[user.messages.length - 1];
+
+                const item = document.createElement('div');
+                item.className = 'chat-item';
+                item.onclick = () => {
+                    // Update URL without reload
+                    const newUrl = new URL(window.location);
+                    newUrl.searchParams.set('user', key);
+                    window.history.pushState({}, '', newUrl);
+                    openMessageDetails(key);
+                };
+
+                item.innerHTML = `
+                    <div class="chat-item-avatar">
+                        <img src="${user.avatar}" alt="${user.name}">
+                        <span class="status-dot online" style="right: 0; bottom: 0; border: 2px solid #fff;"></span>
+                    </div>
+                    <div class="chat-item-info">
+                        <div class="chat-item-header">
+                            <span class="chat-item-name">${user.name}</span>
+                            <span class="chat-item-time">${lastMsg ? lastMsg.time : ''}</span>
+                        </div>
+                        <div class="chat-item-last-msg">${lastMsg ? lastMsg.text : ''}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Override openMessageDetails for this page
+        const originalOpenMessageDetails = openMessageDetails;
+        openMessageDetails = function (userId) {
+            const user = chatData[userId];
+            if (!user) return;
+
+            // Highlight active item
+            document.querySelectorAll('.chat-item').forEach(item => item.classList.remove('active'));
+            // (In a real app, we'd match by ID, here we just assume order or rebuild)
+
+            // Update Header
+            document.getElementById('chat-user-name').textContent = user.name;
+            document.getElementById('chat-user-role').textContent = user.role;
+            document.getElementById('chat-avatar-img').src = user.avatar;
+
+            // Populate Messages
+            const chatBody = document.getElementById('chat-body');
+            chatBody.innerHTML = '';
+
+            user.messages.forEach(msg => {
+                const bubble = document.createElement('div');
+                bubble.className = `message-bubble ${msg.type}`;
+                bubble.innerHTML = `
+                    ${msg.text}
+                    <span class="msg-time">${msg.time}</span>
+                `;
+                chatBody.appendChild(bubble);
+            });
+
+            chatBody.scrollTop = chatBody.scrollHeight;
+        };
+    </script>
+<script src="translator.js"></script></body>
+
+</html>

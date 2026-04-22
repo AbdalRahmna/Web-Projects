@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الإدارة - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #ca8a04;
+            --client-color: #3b82f6;
+            --employee-color: #10b981;
+            --white: #ffffff;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .gate-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Split Background */
+        .gate-side {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .side-clients {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .side-employees {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .side-performance {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hover Effects */
+        .gate-side:hover {
+            flex: 2;
+        }
+
+        .side-clients:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e293b 100%);
+        }
+
+        .side-performance:hover {
+            background: linear-gradient(135deg, #ca8a04 0%, #1e293b 100%);
+        }
+
+        .side-employees:hover {
+            background: linear-gradient(135deg, #059669 0%, #1e293b 100%);
+        }
+
+        /* Content */
+        .side-content {
+            text-align: center;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .gate-side:hover .side-content {
+            transform: scale(1.1);
+        }
+
+        .icon-box {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .side-clients .icon-box {
+            color: var(--client-color);
+        }
+
+        .side-employees .icon-box {
+            color: var(--employee-color);
+        }
+
+        .side-performance .icon-box {
+            color: var(--secondary);
+        }
+
+        .gate-side:hover .icon-box {
+            background: var(--white);
+            transform: rotateY(180deg);
+        }
+
+        .side-clients:hover .icon-box {
+            color: var(--client-color);
+        }
+
+        .side-employees:hover .icon-box {
+            color: var(--employee-color);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            opacity: 0.6;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) scale(0);
+            }
+
+            to {
+                transform: translateY(-10vh) scale(1);
+            }
+        }
+
+        .back-home {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-home">
+        <i class="fas fa-home"></i> العودة للرئيسية
+    </a>
+
+    <div class="gate-container">
+        <!-- Client Side -->
+        <a href="clients.html" class="gate-side side-clients">
+            <div class="side-content">
+                <div class="icon-box">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h2>إدارة العملاء</h2>
+                <p>المشاريع، العقود، والبيانات المالية للعملاء</p>
+            </div>
+        </a>
+
+        <!-- Performance Side (New) -->
+        <a href="employee-performance.html" class="gate-side side-performance">
+            <div class="side-content">
+                <div class="icon-box">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2>إنجازات الموظفين</h2>
+                <p>تحليل الأداء، المهام المنجزة، والإحصائيات الوظيفية</p>
+            </div>
+        </a>
+
+        <!-- Employee Side -->
+        <a href="employees.html" class="gate-side side-employees">
+            <div class="side-content">
+                <div class="icon-box">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h2>إدارة الموظفين</h2>
+                <p>الموارد البشرية، الرواتب، والتقييمات الوظيفية</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+<script src="translator.js"></script></body>
+
+</html>

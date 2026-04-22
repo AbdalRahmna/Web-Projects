@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.svg" alt="Kawase Logo">
+                    <h2>كواسر الرياض</h2>
+                </div>
+            </div>
+
+            <div class="user-mini-profile">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=100&h=100&q=80"
+                    alt="User Avatar" id="sidebarAvatar">
+                <h3 id="sidebarName">عبدالرحمن محمد</h3>
+                <p>عميل مميز</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active" data-view="dashboard"><i class="fas fa-home"></i> لوحة التحكم</a>
+                    </li>
+                    <li><a href="#" data-view="projects"><i class="fas fa-project-diagram"></i> مشاريعي</a></li>
+                    <li><a href="#" data-view="invoices"><i class="fas fa-file-invoice-dollar"></i> الفواتير</a></li>
+                    <li><a href="#" data-view="documents"><i class="fas fa-folder-open"></i> المستندات</a></li>
+                    <li><a href="#" data-view="messages"><i class="fas fa-envelope"></i> الرسائل <span
+                                class="badge">5</span></a></li>
+                    <li><a href="#" data-view="settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="dashboard-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="بحث...">
+                </div>
+                <div class="header-actions">
+                    <div class="notification-wrapper">
+                        <button class="icon-btn" id="notificationBtn" onclick="toggleNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-count">3</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <h3>الإشعارات</h3>
+                                <button class="mark-read" onclick="markAllRead()">تحديد الكل كمقروء</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <!-- Notifications will be populated by JS -->
+                            </div>
+                            <div class="dropdown-footer">
+                                <a href="#" onclick="openAllNotificationsModal(event)">عرض كل الإشعارات</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="index.html" class="btn btn-sm btn-outline">العودة للموقع</a>
+                </div>
+            </header>
+
+            <!-- Dashboard Content (View: Dashboard) -->
+            <div id="view-dashboard" class="dashboard-view active">
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h1>مرحباً، عبدالرحمن! 👋</h1>
+                        <p>إليك نظرة عامة على مشاريعك ونشاطاتك الأخيرة.</p>
+                    </div>
+                    <div class="welcome-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4565/4565064.png" alt="Welcome">
+                    </div>
+                </div>
+
+                <!-- Stats Cards & Weather -->
+                <div class="stats-grid">
+                    <div class="stat-card weather-card">
+                        <div class="stat-icon weather">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>الطقس في الرياض</h3>
+                            <p class="number">24°C</p>
+                            <span class="trend"><i class="fas fa-wind"></i> صافي - مناسب للعمل</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المشاريع النشطة</h3>
+                            <p class="number">2</p>
+                            <span class="trend positive"><i class="fas fa-arrow-up"></i> قيد التنفيذ</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المشاريع المكتملة</h3>
+                            <p class="number">5</p>
+                            <span class="trend"><i class="fas fa-minus"></i> إجمالي</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>إجمالي المدفوعات</h3>
+                            <p class="number">150,000 ر.س</p>
+                            <span class="trend positive"><i class="fas fa-arrow-up"></i> +12% هذا الشهر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-card" onclick="openPriceOfferModal()">
+                        <i class="fas fa-file-signature"></i>
+                        <span>طلب عرض سعر</span>
+                    </button>
+                    <button class="action-card" onclick="openUploadDocModal()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>رفع مستندات</span>
+                    </button>
+                    <button class="action-card" onclick="switchView('messages')">
+                        <i class="fas fa-headset"></i>
+                        <span>تواصل مع الدعم</span>
+                    </button>
+                    <button class="action-card" onclick="openBookVisitModal()">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>حجز زيارة</span>
+                    </button>
+                </div>
+
+                <!-- Recent Projects & Activity -->
+                <div class="content-grid">
+                    <!-- Project Timeline -->
+                    <div class="card timeline-card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3>الجدول الزمني للمشاريع</h3>
+                            <button class="btn btn-sm btn-primary" onclick="openAddProjectModal()">
+                                <i class="fas fa-plus"></i> إضافة مشروع
+                            </button>
+                        </div>
+                        <div class="timeline-container enhanced-timeline">
+                            <!-- Item 1 -->
+                            <div class="timeline-item active">
+                                <div class="timeline-date-badge">
+                                    <span class="day">15</span>
+                                    <span class="month">يناير</span>
+                                </div>
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-hover-effect">
+                                    <div class="timeline-header">
+                                        <h4>فيلا الياسمين</h4>
+                                        <span class="status-tag in-progress">جاري العمل</span>
+                                    </div>
+                                    <p class="timeline-desc">المرحلة الحالية: تركيب الواجهات الزجاجية والتشطيبات
+                                        النهائية</p>
+                                    <div class="timeline-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> حي الياسمين</span>
+                                        <span><i class="fas fa-clock"></i> 08:00 ص - 04:00 م</span>
+                                    </div>
+                                    <div class="timeline-progress-wrapper">
+                                        <div class="progress-info">
+                                            <span>نسبة الإنجاز</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress-bar-sm">
+                                            <div class="progress-fill" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-actions">
+                                        <button class="btn-text" onclick="viewDocument('تقرير الإنجاز الشهري')">عرض
+                                            التقرير</button>
+                                        <button class="btn-text" onclick="openBookVisitModal()">حجز زيارة</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="timeline-item upcoming">
+                                <div class="timeline-date-badge">
+                                    <span class="day">20</span>
+                                    <span class="month">فبراير</span>
+                                </div>
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-hover-effect">
+                                    <div class="timeline-header">
+                                        <h4>مجمع النرجس</h4>
+                                        <span class="status-tag upcoming">قادم</span>
+                                    </div>
+                                    <p class="timeline-desc">المرحلة القادمة: تركيب الأبواب والمداخل الرئيسية للمجمع</p>
+                                    <div class="timeline-meta">
+                                        <span><i class="fas fa-map-marker-alt"></i> حي النرجس</span>
+                                        <span><i class="fas fa-tools"></i> فريق التركيب A</span>
+                                    </div>
+                                    <div class="timeline-progress-wrapper">
+                                        <div class="progress-info">
+                                            <span>نسبة الإنجاز</span>
+                                            <span>40%</span>
+                                        </div>
+                                        <div class="progress-bar-sm">
+                                            <div class="progress-fill" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="timeline-item">
+                                <div class="timeline-date-badge">
+                                    <span class="day">10</span>
+                                    <span class="month">مارس</span>
+                                </div>
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-hover-effect">
+                                    <div class="timeline-header">
+                                        <h4>برج العليا</h4>
+                                        <span class="status-tag planning">تخطيط</span>
+                                    </div>
+                                    <p class="timeline-desc">اجتماع مراجعة المخططات النهائية مع الاستشاري</p>
+                                    <div class="timeline-meta">
+                                        <span><i class="fas fa-building"></i> مقر الشركة</span>
+                                        <span><i class="fas fa-user-tie"></i> المهندس المشرف</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Statistics -->
+                    <div class="card stats-visual-card">
+                        <div class="card-header">
+                            <h3>إحصائيات الإنجاز</h3>
+                            <button class="btn-icon-sm" title="تحديث"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                        <div class="stats-grid-modern">
+                            <!-- Circular Stat 1 -->
+                            <div class="stat-circle-card">
+                                <div class="circular-progress" style="--value:85; --color:var(--secondary-color);">
+                                    <div class="inner-circle">
+                                        <span class="percentage">85%</span>
+                                        <span class="label">ألمنيوم</span>
+                                    </div>
+                                    <svg>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                    </svg>
+                                </div>
+                                <div class="stat-detail">
+                                    <p>تم تركيب 120 نافذة</p>
+                                    <span class="trend positive"><i class="fas fa-arrow-up"></i> +5% هذا الأسبوع</span>
+                                </div>
+                            </div>
+
+                            <!-- Circular Stat 2 -->
+                            <div class="stat-circle-card">
+                                <div class="circular-progress" style="--value:60; --color:#3b82f6;">
+                                    <div class="inner-circle">
+                                        <span class="percentage">60%</span>
+                                        <span class="label">حديد</span>
+                                    </div>
+                                    <svg>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                    </svg>
+                                </div>
+                                <div class="stat-detail">
+                                    <p>الهيكل المعدني جاهز</p>
+                                    <span class="trend neutral"><i class="fas fa-minus"></i> مستقر</span>
+                                </div>
+                            </div>
+
+                            <!-- Circular Stat 3 -->
+                            <div class="stat-circle-card">
+                                <div class="circular-progress" style="--value:40; --color:#ef4444;">
+                                    <div class="inner-circle">
+                                        <span class="percentage">40%</span>
+                                        <span class="label">زجاج</span>
+                                    </div>
+                                    <svg>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                    </svg>
+                                </div>
+                                <div class="stat-detail">
+                                    <p>بانتظار التوريد</p>
+                                    <span class="trend negative"><i class="fas fa-arrow-down"></i> تأخير بسيط</span>
+                                </div>
+                            </div>
+
+                            <!-- Circular Stat 4 -->
+                            <div class="stat-circle-card">
+                                <div class="circular-progress" style="--value:95; --color:#10b981;">
+                                    <div class="inner-circle">
+                                        <span class="percentage">95%</span>
+                                        <span class="label">كلادينج</span>
+                                    </div>
+                                    <svg>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                        <circle cx="60" cy="60" r="54"></circle>
+                                    </svg>
+                                </div>
+                                <div class="stat-detail">
+                                    <p>التسليم النهائي</p>
+                                    <span class="trend positive"><i class="fas fa-check"></i> مكتمل تقريباً</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card activity-card">
+                        <div class="card-header">
+                            <h3>النشاطات الأخيرة</h3>
+                        </div>
+                        <ul class="activity-list" id="recentActivityList">
+                            <li class="activity-item">
+                                <div class="activity-icon-wrapper update">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header">
+                                        <p class="activity-text">تم تحديث حالة مشروع <strong>فيلا الياسمين</strong></p>
+                                        <span class="activity-badge progress">قيد التنفيذ</span>
+                                    </div>
+                                    <div class="activity-meta">
+                                        <span class="activity-time"><i class="far fa-clock"></i> منذ 2 ساعة</span>
+                                        <span class="activity-project"><i class="fas fa-briefcase"></i> فيلا
+                                            الياسمين</span>
+                                    </div>
+                                </div>
+                                <div class="activity-actions">
+                                    <button class="btn-icon-sm" onclick="switchView('projects')" title="عرض المشروع"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon-wrapper payment">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header">
+                                        <p class="activity-text">تم إصدار فاتورة جديدة <strong>#INV-2024-001</strong>
+                                        </p>
+                                        <span class="activity-badge success">مدفوعة</span>
+                                    </div>
+                                    <div class="activity-meta">
+                                        <span class="activity-time"><i class="far fa-clock"></i> أمس، 10:30 ص</span>
+                                        <span class="activity-project"><i class="fas fa-briefcase"></i> مجمع
+                                            النرجس</span>
+                                    </div>
+                                </div>
+                                <div class="activity-actions">
+                                    <button class="btn-icon-sm" onclick="switchView('invoices')" title="عرض الفاتورة"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon-wrapper message">
+                                    <i class="fas fa-comment-dots"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header">
+                                        <p class="activity-text">رد جديد من الدعم الفني على تذكرتك</p>
+                                        <span class="activity-badge info">رسالة جديدة</span>
+                                    </div>
+                                    <div class="activity-meta">
+                                        <span class="activity-time"><i class="far fa-clock"></i> 20 ديسمبر، 04:15
+                                            م</span>
+                                    </div>
+                                </div>
+                                <div class="activity-actions">
+                                    <button class="btn-icon-sm" onclick="switchView('messages')" title="فتح المحادثة"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Projects -->
+            <div id="view-projects" class="dashboard-view" style="display: none;">
+                <h2 class="view-title">مشاريعي</h2>
+                <div class="projects-grid">
+                    <!-- Project Card 1 -->
+                    <div class="card project-full-card" id="project-yasmine" onclick="openDashboardProject(this)"
+                        data-title="فيلا الياسمين" data-category="residential"
+                        data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="أعمال تشطيبات داخلية وخارجية فاخرة، تشمل الأرضيات والأسقف والدهانات، مع التركيز على التفاصيل الدقيقة والجودة العالية.">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>فيلا الياسمين</h3>
+                                <span class="badge warning">قيد التنفيذ</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">أعمال تشطيبات داخلية وخارجية</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 75%</span>
+                                <span>التسليم: 15 يناير 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div class="card project-full-card" id="project-narjis" onclick="openDashboardProject(this)"
+                        data-title="مجمع النرجس" data-category="residential"
+                        data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="توريد وتركيب أبواب خشبية ومداخل رئيسية للمجمع، بتصاميم عصرية ومواد مقاومة للعوامل الجوية.">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>مجمع النرجس</h3>
+                                <span class="badge warning">قيد التنفيذ</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">تركيب أبواب ومداخل</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 40%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 40%</span>
+                                <span>التسليم: 20 فبراير 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div class="card project-full-card" id="project-olaya" onclick="openDashboardProject(this)"
+                        data-title="برج العليا" data-category="commercial"
+                        data-img="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="تصميم وتنفيذ واجهات زجاجية (Curtain Wall) للبرج، باستخدام زجاج عالي الكفاءة في العزل الحراري والصوتي.">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>برج العليا</h3>
+                                <span class="badge success">مكتمل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">تصميم واجهات زجاجية</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 100%</span>
+                                <span>تم التسليم: 10 نوفمبر 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 4 -->
+                    <div class="card project-full-card" id="project-malqa" onclick="openDashboardProject(this)"
+                        data-title="قصر الملقا" data-category="residential"
+                        data-img="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="تصميم وتنفيذ ديكورات داخلية كلاسيكية فاخرة مع استخدام الرخام الإيطالي والأسقف المذهبة.">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>قصر الملقا</h3>
+                                <span class="badge success">مكتمل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">ديكورات داخلية كلاسيكية</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 100%</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 5 -->
+                    <div class="card project-full-card" id="project-kafd" onclick="openDashboardProject(this)"
+                        data-title="مركز الملك عبد الله المالي" data-category="commercial"
+                        data-img="https://images.unsplash.com/photo-1577495508048-b635879837f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="أعمال الكلادينج والواجهات المعدنية لأحد الأبراج المكتبية في المركز المالي.">
+                        <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>KAFD Tower</h3>
+                                <span class="badge warning">قيد التنفيذ</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">واجهات معدنية وكلادينج</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 65%</span>
+                                <span>2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 6 -->
+                    <div class="card project-full-card" id="project-hospital" onclick="openDashboardProject(this)"
+                        data-title="مستشفى التخصصي" data-category="industrial"
+                        data-img="specialist_hospital_project_1768323245485.png"
+                        data-desc="تجهيز غرف العمليات والمختبرات بأحدث أنظمة العزل والتعقيم والأسقف المعلقة.">
+                        <img src="specialist_hospital_project_1768323245485.png" alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>مستشفى التخصصي</h3>
+                                <span class="badge success">مكتمل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">تجهيزات طبية وعزل</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 100%</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 7 -->
+                    <div class="card project-full-card" id="project-ritz" onclick="openDashboardProject(this)"
+                        data-title="فندق الريتز" data-category="commercial"
+                        data-img="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="تجديد شامل للقاعة الكبرى والأجنحة الملكية مع إضافة لمسات فنية حديثة.">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>فندق الريتز</h3>
+                                <span class="badge warning">قيد التطوير</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">تجديد القاعات والأجنحة</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 30%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 30%</span>
+                                <span>2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 8 -->
+                    <div class="card project-full-card" id="project-library" onclick="openDashboardProject(this)"
+                        data-title="مكتبة الملك فهد" data-category="commercial"
+                        data-img="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        data-desc="صيانة وترميم الواجهات الخارجية الزجاجية والأنظمة الإنشائية للمكتبة.">
+                        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3>مكتبة الملك فهد</h3>
+                                <span class="badge success">مكتمل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">صيانة وترميم واجهات</p>
+                            <div class="progress-bar mb-2">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>الإنجاز: 100%</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- View: Invoices -->
+            <div id="view-invoices" class="dashboard-view" style="display: none;">
+                <h2 class="view-title">الفواتير</h2>
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الفاتورة</th>
+                                <th>المشروع</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#INV-2024-001</td>
+                                <td>فيلا الياسمين</td>
+                                <td>15 ديسمبر 2024</td>
+                                <td>25,000 ر.س</td>
+                                <td><span class="badge warning">غير مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-001')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-001')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-002</td>
+                                <td>مجمع النرجس</td>
+                                <td>10 ديسمبر 2024</td>
+                                <td>12,500 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-002')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-002')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-003</td>
+                                <td>برج العليا</td>
+                                <td>01 نوفمبر 2024</td>
+                                <td>112,500 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-003')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-003')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-004</td>
+                                <td>فيلا الياسمين</td>
+                                <td>20 أكتوبر 2024</td>
+                                <td>30,000 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-004')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-004')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-005</td>
+                                <td>مجمع النرجس</td>
+                                <td>15 أكتوبر 2024</td>
+                                <td>15,000 ر.س</td>
+                                <td><span class="badge danger">متأخر</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-005')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-005')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-006</td>
+                                <td>تصميم داخلي</td>
+                                <td>01 أكتوبر 2024</td>
+                                <td>8,500 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-006')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-006')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-007</td>
+                                <td>قصر الملقا</td>
+                                <td>05 يناير 2025</td>
+                                <td>45,000 ر.س</td>
+                                <td><span class="badge warning">غير مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-007')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-007')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-008</td>
+                                <td>KAFD Tower</td>
+                                <td>12 يناير 2025</td>
+                                <td>85,000 ر.س</td>
+                                <td><span class="badge warning">غير مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-008')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-008')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-009</td>
+                                <td>مستشفى التخصصي</td>
+                                <td>10 يناير 2025</td>
+                                <td>120,000 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-009')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-009')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-010</td>
+                                <td>فندق الريتز</td>
+                                <td>15 يناير 2025</td>
+                                <td>210,000 ر.س</td>
+                                <td><span class="badge warning">غير مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-010')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-010')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#INV-2024-011</td>
+                                <td>مكتبة الملك فهد</td>
+                                <td>20 يناير 2025</td>
+                                <td>35,000 ر.س</td>
+                                <td><span class="badge success">مدفوع</span></td>
+                                <td>
+                                    <div class="doc-actions">
+                                        <button class="btn-icon" onclick="viewInvoice('#INV-2024-011')" title="عرض"><i
+                                                class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" onclick="downloadInvoice('#INV-2024-011')"
+                                            title="تحميل"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- View: Messages -->
+            <div id="view-messages" class="dashboard-view" style="display: none;">
+                <h2 class="view-title">الرسائل</h2>
+                <div class="card">
+                    <ul class="message-list">
+                        <li class="unread" onclick="window.location.href='chat.html?user=support'">
+                            <div class="msg-avatar">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="msg-content">
+                                <div class="msg-header">
+                                    <h4>الدعم الفني</h4>
+                                    <div class="meta-wrapper">
+                                        <span class="msg-count">0</span>
+                                        <span class="time">20 ديسمبر، 04:15 م</span>
+                                    </div>
+                                </div>
+                                <p>مرحباً عبدالرحمن، بخصوص استفسارك عن المواد...</p>
+                            </div>
+                        </li>
+                        <li onclick="window.location.href='chat.html?user=manager'">
+                            <div class="msg-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="msg-content">
+                                <div class="msg-header">
+                                    <h4>مدير المشروع</h4>
+                                    <div class="meta-wrapper">
+                                        <span class="msg-count">4</span>
+                                        <span class="time">18 ديسمبر، 09:00 ص</span>
+                                    </div>
+                                </div>
+                                <p>تم الانتهاء من المرحلة الأولى بنجاح، مرفق التقرير.</p>
+                            </div>
+                        </li>
+                        <li onclick="window.location.href='chat.html?user=architect'">
+                            <div class="msg-avatar">
+                                <i class="fas fa-pencil-ruler"></i>
+                            </div>
+                            <div class="msg-content">
+                                <div class="msg-header">
+                                    <h4>المهندس المعماري</h4>
+                                    <div class="meta-wrapper">
+                                        <span class="msg-count">3</span>
+                                        <span class="time">15 ديسمبر، 02:30 م</span>
+                                    </div>
+                                </div>
+                                <p>مرفق المخططات المعدلة للاعتماد النهائي.</p>
+                            </div>
+                        </li>
+                        <li onclick="window.location.href='chat.html?user=accountant'">
+                            <div class="msg-avatar">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <div class="msg-content">
+                                <div class="msg-header">
+                                    <h4>قسم الحسابات</h4>
+                                    <div class="meta-wrapper">
+                                        <span class="msg-count">1</span>
+                                        <span class="time">12 ديسمبر، 11:00 ص</span>
+                                    </div>
+                                </div>
+                                <p>تم استلام الدفعة المقدمة لمشروع النرجس، شكراً لك.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- View: Message Details (Hidden by default) -->
+            <div id="view-message-details" class="dashboard-view" style="display: none;">
+                <div class="chat-interface-container">
+                    <div class="chat-header">
+                        <button class="back-btn" onclick="switchView('messages')">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <div class="chat-user-info">
+                            <div class="chat-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Avatar"
+                                    id="chat-avatar-img">
+                                <span class="status-dot online"></span>
+                            </div>
+                            <div class="chat-user-details">
+                                <h3 id="chat-user-name">اسم المستخدم</h3>
+                                <span id="chat-user-role">الدور الوظيفي</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="icon-btn"><i class="fas fa-phone-alt"></i></button>
+                            <button class="icon-btn"><i class="fas fa-video"></i></button>
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="chat-body" id="chat-body">
+                        <!-- Messages will be populated by JS -->
+                    </div>
+
+                    <div class="chat-footer">
+                        <button class="attach-btn"><i class="fas fa-paperclip"></i></button>
+                        <div class="input-wrapper">
+                            <input type="text" placeholder="اكتب رسالتك هنا..." id="chat-input">
+                            <button class="emoji-btn"><i class="far fa-smile"></i></button>
+                        </div>
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Settings -->
+            <!-- View: Settings (Redesigned) -->
+            <div id="view-settings" class="dashboard-view" style="display: none;">
+                <h2 class="view-title">الإعدادات</h2>
+
+                <div class="settings-container">
+                    <!-- Settings Sidebar -->
+                    <div class="settings-sidebar">
+                        <button class="settings-tab active" onclick="switchSettingsTab('general')">
+                            <i class="fas fa-user-cog"></i> عام
+                        </button>
+                        <button class="settings-tab" onclick="switchSettingsTab('security')">
+                            <i class="fas fa-shield-alt"></i> الأمان
+                        </button>
+                        <button class="settings-tab" onclick="switchSettingsTab('notifications')">
+                            <i class="fas fa-bell"></i> الإشعارات
+                        </button>
+                        <button class="settings-tab" onclick="switchSettingsTab('billing')">
+                            <i class="fas fa-credit-card"></i> الفواتير والدفع
+                        </button>
+                    </div>
+
+                    <!-- Settings Content -->
+                    <div class="settings-content">
+                        <!-- General Tab -->
+                        <div id="tab-general" class="settings-tab-content active">
+                            <h3 class="tab-title">المعلومات الشخصية</h3>
+                            <form class="settings-form" onsubmit="saveSettings(event)">
+                                <div class="profile-photo-upload">
+                                    <div class="photo-preview">
+                                        <img src="https://ui-avatars.com/api/?name=Abdulrahman+Mohammad&background=0D8ABC&color=fff"
+                                            id="settingsAvatarPreview" alt="Profile Photo">
+                                        <label for="profilePhotoInput" class="upload-overlay">
+                                            <i class="fas fa-camera"></i>
+                                        </label>
+                                    </div>
+                                    <input type="file" id="profilePhotoInput" accept="image/*" style="display: none;"
+                                        onchange="previewProfilePhoto(this)">
+                                    <p class="upload-hint">تغيير الصورة</p>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>الاسم الكامل</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="settingsName" value="عبدالرحمن محمد">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>البريد الإلكتروني</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-envelope"></i>
+                                            <input type="email" id="settingsEmail" value="abdulrahman@example.com">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>رقم الهاتف</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-phone"></i>
+                                            <input type="tel" id="settingsPhone" value="+966 50 123 4567">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>المسمى الوظيفي</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-briefcase"></i>
+                                            <input type="text" value="مالك المشروع" disabled
+                                                style="background: #f1f5f9;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div id="tab-security" class="settings-tab-content">
+                            <h3 class="tab-title">الأمان وكلمة المرور</h3>
+                            <form class="settings-form" onsubmit="saveSettings(event)">
+                                <div class="form-group">
+                                    <label>كلمة المرور الحالية</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="settingsCurrentPass" placeholder="********">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>كلمة المرور الجديدة</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-key"></i>
+                                        <input type="password" id="settingsNewPass" placeholder="أدخل كلمة مرور قوية">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>تأكيد كلمة المرور</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                        <input type="password" id="settingsConfirmPass"
+                                            placeholder="أعد كتابة كلمة المرور">
+                                    </div>
+                                </div>
+                                <div class="security-alert">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>نوصي باستخدام كلمة مرور تتكون من 8 أحرف على الأقل، وتحتوي على رموز وأرقام.</p>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Notifications Tab -->
+                        <div id="tab-notifications" class="settings-tab-content">
+                            <h3 class="tab-title">تفضيلات الإشعارات</h3>
+                            <div class="notifications-list">
+                                <div class="setting-item">
+                                    <div class="setting-icon email"><i class="fas fa-envelope-open-text"></i></div>
+                                    <div class="setting-info">
+                                        <h4>إشعارات البريد الإلكتروني</h4>
+                                        <p>استلام تحديثات المشاريع والفواتير عبر البريد.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-icon sms"><i class="fas fa-sms"></i></div>
+                                    <div class="setting-info">
+                                        <h4>إشعارات الرسائل القصيرة (SMS)</h4>
+                                        <p>استلام تنبيهات عاجلة على هاتفك المحمول.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-icon push"><i class="fas fa-bell"></i></div>
+                                    <div class="setting-info">
+                                        <h4>إشعارات المتصفح</h4>
+                                        <p>السماح بإظهار تنبيهات سطح المكتب.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Billing Tab -->
+                        <div id="tab-billing" class="settings-tab-content">
+                            <h3 class="tab-title">طرق الدفع المحفوظة</h3>
+                            <div class="payment-methods-list" id="paymentMethodsList">
+                                <div class="payment-card-item">
+                                    <div class="card-icon">
+                                        <i class="fab fa-cc-visa"></i>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>Visa ending in 4242</h4>
+                                        <p>تنتهي في 12/2025 • أساسية</p>
+                                    </div>
+                                    <button class="btn-icon-sm delete-card"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-block mt-3" onclick="openAddCardModal()">
+                                <i class="fas fa-plus"></i> إضافة بطاقة جديدة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Documents -->
+            <div id="view-documents" class="dashboard-view" style="display: none;">
+                <h2 class="view-title">المستندات</h2>
+                <div class="documents-grid" id="documentsGrid">
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد مشروع الياسمين</h4>
+                            <p>PDF • 2.5 MB</p>
+                            <span class="doc-date">20 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد مشروع الياسمين')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد مشروع الياسمين')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon image">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>مخططات الطابق الأرضي</h4>
+                            <p>JPG • 5.1 MB</p>
+                            <span class="doc-date">18 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('مخططات الطابق الأرضي')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('مخططات الطابق الأرضي')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon word">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>تقرير الإنجاز الشهري</h4>
+                            <p>DOCX • 1.2 MB</p>
+                            <span class="doc-date">15 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('تقرير الإنجاز الشهري')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('تقرير الإنجاز الشهري')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>رخصة البناء - النرجس</h4>
+                            <p>PDF • 3.8 MB</p>
+                            <span class="doc-date">10 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('رخصة البناء - النرجس')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('رخصة البناء - النرجس')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <!-- New Project Documents -->
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد قصر الملقا</h4>
+                            <p>PDF • 3.1 MB</p>
+                            <span class="doc-date">05 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد قصر الملقا')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد قصر الملقا')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد KAFD Tower</h4>
+                            <p>PDF • 5.5 MB</p>
+                            <span class="doc-date">01 ديسمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد KAFD Tower')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد KAFD Tower')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد المستشفى التخصصي</h4>
+                            <p>PDF • 4.8 MB</p>
+                            <span class="doc-date">25 نوفمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد المستشفى التخصصي')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد المستشفى التخصصي')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد فندق الريتز</h4>
+                            <p>PDF • 6.1 MB</p>
+                            <span class="doc-date">20 نوفمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد فندق الريتز')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد فندق الريتز')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-icon pdf">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="doc-info">
+                            <h4>عقد مكتبة الملك فهد</h4>
+                            <p>PDF • 2.9 MB</p>
+                            <span class="doc-date">15 نوفمبر 2024</span>
+                        </div>
+                        <div class="doc-actions">
+                            <button class="btn-icon" onclick="viewDocument('عقد مكتبة الملك فهد')" title="عرض"><i
+                                    class="fas fa-eye"></i></button>
+                            <button class="btn-icon" onclick="downloadDocument('عقد مكتبة الملك فهد')" title="تحميل"><i
+                                    class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content project-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="Project Image">
+                    <div class="modal-badge" id="modalCategory"></div>
+                </div>
+                <div class="modal-info-container">
+                    <h2 id="modalTitle"></h2>
+                    <div class="project-meta-grid">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>الموقع:</strong>
+                                <span id="modalLocation"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>السنة:</strong>
+                                <span id="modalYear"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <strong>العميل:</strong>
+                                <span id="modalClient"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div>
+                                <strong>المساحة:</strong>
+                                <span id="modalArea"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-description-section">
+                        <h3>وصف المشروع</h3>
+                        <p id="modalDescription"></p>
+                    </div>
+                    <div class="modal-specs-section">
+                        <h3>المواصفات الفنية</h3>
+                        <ul id="modalSpecs">
+                            <li><i class="fas fa-check"></i> استخدام ألمنيوم قطاع خاص عالي الجودة</li>
+                            <li><i class="fas fa-check"></i> زجاج مزدوج عازل للصوت والحرارة</li>
+                            <li><i class="fas fa-check"></i> دهانات مقاومة للعوامل الجوية</li>
+                        </ul>
+                    </div>
+                    <div class="modal-gallery-section" id="modalGallerySection" style="display: none;">
+                        <h3>معرض صور المشروع</h3>
+                        <div class="modal-gallery-grid" id="modalGalleryGrid"></div>
+                    </div>
+                    <div class="modal-docs-section" id="modalDocsSection" style="display: none; margin-top: 20px;">
+                        <h3>مستندات المشروع</h3>
+                        <div class="modal-docs-list" id="modalDocsList"></div>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="index.html#contact" class="btn btn-primary">طلب استشارة مماثلة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Offer Modal -->
+    <div id="priceOfferModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('priceOfferModal')">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-file-signature"></i>
+                <h2>طلب عرض سعر جديد</h2>
+                <p>يرجى تزويدنا بتفاصيل مشروعك للحصول على عرض سعر دقيق</p>
+            </div>
+            <form id="priceOfferForm" class="modal-form" onsubmit="handlePriceOffer(event)">
+                <div class="form-group">
+                    <label>نوع المشروع</label>
+                    <select required>
+                        <option value="">اختر نوع المشروع...</option>
+                        <option value="residential">سكني (فيلا / شقة)</option>
+                        <option value="commercial">تجاري (معرض / مكتب)</option>
+                        <option value="industrial">صناعي (مستودع / مصنع)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الخدمة المطلوبة</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="service" value="aluminum"> أعمال الألمنيوم</label>
+                        <label><input type="checkbox" name="service" value="iron"> أعمال الحديد</label>
+                        <label><input type="checkbox" name="service" value="glass"> أعمال الزجاج</label>
+                        <label><input type="checkbox" name="service" value="cladding"> كلادينج</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف مختصر للمتطلبات</label>
+                    <textarea rows="4" placeholder="مثلاً: توريد وتركيب شبابيك ألمنيوم لفيلا دورين..."
+                        required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الميزانية التقديرية (اختياري)</label>
+                    <input type="number" placeholder="ر.س">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Documents Modal -->
+    <div id="uploadDocModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('uploadDocModal')">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h2>رفع مستندات المشروع</h2>
+                <p>يمكنك رفع المخططات، صور الموقع، أو أي مستندات أخرى</p>
+            </div>
+            <form id="uploadDocForm" class="modal-form" onsubmit="handleUploadDoc(event)">
+                <div class="form-group">
+                    <label>المشروع المرتبط</label>
+                    <select id="projectSelectDropdown" required>
+                        <option value="yasmine">فيلا الياسمين</option>
+                        <option value="narjis">مجمع النرجس</option>
+                        <option value="new">مشروع جديد</option>
+                    </select>
+                </div>
+                <div class="upload-area" id="dropZone">
+                    <i class="fas fa-file-upload"></i>
+                    <p>اسحب الملفات هنا أو اضغط للاختيار</p>
+                    <input type="file" id="fileInput" multiple style="display: none;" accept="image/*,.pdf,.doc,.docx">
+                    <span class="file-info">الأنواع المسموحة: JPG, PNG, PDF, Word (الحد الأقصى: 10MB)</span>
+                </div>
+                <div id="fileList" class="selected-files"></div>
+                <button type="submit" class="btn btn-primary btn-block">بدء الرفع</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Visit Modal -->
+    <div id="bookVisitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('bookVisitModal')">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-calendar-plus"></i>
+                <h2>حجز موعد زيارة ميدانية</h2>
+                <p>اختر الموعد المناسب لك لمعاينة الموقع ومناقشة التفاصيل</p>
+            </div>
+            <form id="bookVisitForm" class="modal-form" onsubmit="handleBookVisit(event)">
+                <div class="form-group">
+                    <label>الغرض من الزيارة</label>
+                    <select required>
+                        <option value="measurement">رفع مقاسات</option>
+                        <option value="consultation">استشارة فنية</option>
+                        <option value="maintenance">صيانة</option>
+                        <option value="inspection">معاينة نهائية</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ المفضل</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوقت المفضل</label>
+                        <select required>
+                            <option value="morning">صباحاً (8 - 12)</option>
+                            <option value="afternoon">بعد الظهر (12 - 4)</option>
+                            <option value="evening">مساءً (4 - 8)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>موقع الزيارة (رابط خرائط جوجل أو وصف)</label>
+                    <input type="text" placeholder="أدخل الموقع هنا..." required>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية</label>
+                    <textarea rows="3" placeholder="أي تفاصيل تود إطلاعنا عليها قبل الزيارة..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Add New Project Modal -->
+    <div id="addProjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('addProjectModal')">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-folder-plus"></i>
+                <h2>إضافة مشروع جديد</h2>
+                <p>أدخل تفاصيل مشروعك الجديد ليتم إضافته إلى قائمة مشاريعك</p>
+            </div>
+            <form id="addProjectForm" class="modal-form" onsubmit="handleAddProject(event)">
+                <div class="form-group">
+                    <label>اسم المشروع</label>
+                    <input type="text" id="newProjectTitle" placeholder="مثلاً: فيلا حطين" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع المشروع</label>
+                        <select id="newProjectCategory" required>
+                            <option value="residential">سكني</option>
+                            <option value="commercial">تجاري</option>
+                            <option value="industrial">صناعي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الموقع</label>
+                        <input type="text" id="newProjectLocation" placeholder="الرياض، حي..." required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف المشروع</label>
+                    <textarea id="newProjectDesc" rows="3" placeholder="وصف مختصر للمشروع وأعماله..."
+                        required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>صور المشروع</label>
+                    <div class="upload-area" id="projectDropZone">
+                        <i class="fas fa-images"></i>
+                        <p>اسحب صور المشروع هنا أو اضغط للاختيار</p>
+                        <input type="file" id="projectImageInput" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div id="projectImageList" class="selected-files"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">حفظ المشروع</button>
+            </form>
+        </div>
+    </div>
+    <!-- Document Preview Modal -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content doc-preview-modal-content">
+            <div class="modal-top-actions no-print">
+                <button class="btn-top-action print" onclick="window.print()" title="طباعة"><i
+                        class="fas fa-print"></i></button>
+                <button class="btn-top-action close" onclick="closeModal('documentModal')" title="إغلاق"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="document-preview-container" id="printableDocument">
+                <button class="pdf-corner-close no-print" onclick="closeModal('documentModal')" title="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="doc-header">
+                    <div class="company-brand">
+                        <img src="logo.svg" alt="Logo" class="doc-logo">
+                        <h2>كواسر الرياض للمقاولات</h2>
+                    </div>
+                    <div class="doc-header-left">
+                        <div class="doc-type-badge" id="doc-type-label">مستند رسمي</div>
+                        <div class="qr-code sm" id="docQR"></div>
+                    </div>
+                </div>
+
+                <div class="doc-body">
+                    <h1 id="preview-doc-title">عنوان المستند</h1>
+                    <div class="doc-meta-info">
+                        <p><strong>التاريخ:</strong> <span id="preview-doc-date"></span></p>
+                        <p><strong>رقم المرجع:</strong> <span id="preview-doc-ref"></span></p>
+                    </div>
+
+                    <div class="doc-content-area">
+                        <p>تشهد شركة كواسر الرياض للمقاولات بأن هذا المستند المتعلق بمشروع <strong
+                                id="preview-doc-project"></strong> هو مستند رسمي معتمد.</p>
+                        <div class="doc-placeholder-text">
+                            <p>يحتوي هذا المستند على التفاصيل الفنية والإدارية المتفق عليها بين الطرفين. يتم العمل بموجب
+                                هذا المستند وفقاً للمعايير الهندسية المتبعة في المملكة العربية السعودية.</p>
+                            <p>جميع الحقوق محفوظة لشركة كواسر الرياض للمقاولات © 2024.</p>
+                        </div>
+                    </div>
+
+                    <div class="doc-signatures">
+                        <div class="signature-box">
+                            <p>توقيع المدير المسؤول</p>
+                            <div class="director-signature">
+                                <span class="sig-text">Abdulrahman M.</span>
+                            </div>
+                            <div class="sign-line"></div>
+                        </div>
+                        <div class="signature-box">
+                            <div class="company-stamp">
+                                <div class="stamp-inner">
+                                    <span>كواسر الرياض</span>
+                                    <span class="stamp-date">2024</span>
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <p>ختم الشركة المعتمد</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-footer-info">
+                    <p>الرياض - حي العارض - طريق الملك فهد | هاتف: 920000000 | www.kawase.sa</p>
+                </div>
+            </div>
+            <div class="modal-actions no-print">
+                <button class="btn btn-print" onclick="window.print()">
+                    <i class="fas fa-print"></i> طباعة المستند
+                </button>
+                <button class="btn btn-close-modal" onclick="closeModal('documentModal')">
+                    <i class="fas fa-times"></i> إغلاق المعاينة
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Invoice Preview Modal -->
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content invoice-modal-content">
+            <div class="modal-top-actions no-print">
+                <button class="btn-top-action print" onclick="window.print()" title="طباعة"><i
+                        class="fas fa-print"></i></button>
+                <button class="btn-top-action close" onclick="closeModal('invoiceModal')" title="إغلاق"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="invoice-container" id="printableInvoice">
+                <button class="pdf-corner-close no-print" onclick="closeModal('invoiceModal')" title="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="invoice-header">
+                    <div class="company-info">
+                        <img src="logo.svg" alt="Logo" class="invoice-logo">
+                        <h2>كواسر الرياض للمقاولات</h2>
+                        <p>الرياض - حي العارض - طريق الملك فهد</p>
+                        <p>هاتف: 920000000 | سجل تجاري: 1010000000</p>
+                    </div>
+                    <div class="invoice-title">
+                        <h1>فاتورة ضريبية</h1>
+                        <div class="qr-code" id="invoiceQR"></div>
+                    </div>
+                </div>
+
+                <div class="invoice-details-grid">
+                    <div class="details-section">
+                        <h3>معلومات العميل:</h3>
+                        <p><strong>الاسم:</strong> عبدالرحمن محمد</p>
+                        <p><strong>العنوان:</strong> الرياض، المملكة العربية السعودية</p>
+                        <p><strong>الرقم الضريبي:</strong> 300000000000003</p>
+                    </div>
+                    <div class="details-section text-left">
+                        <h3>تفاصيل الفاتورة:</h3>
+                        <p><strong>رقم الفاتورة:</strong> <span id="inv-id"></span></p>
+                        <p><strong>التاريخ:</strong> <span id="inv-date"></span></p>
+                        <p><strong>المشروع:</strong> <span id="inv-project"></span></p>
+                    </div>
+                </div>
+
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>الوصف</th>
+                            <th>الكمية</th>
+                            <th>سعر الوحدة</th>
+                            <th>المجموع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items">
+                        <!-- Items will be dynamic -->
+                    </tbody>
+                </table>
+
+                <div class="invoice-summary">
+                    <div class="summary-row">
+                        <span>المجموع الفرعي:</span>
+                        <span id="inv-subtotal"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>ضريبة القيمة المضافة (15%):</span>
+                        <span id="inv-tax"></span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>الإجمالي النهائي:</span>
+                        <span id="inv-total"></span>
+                    </div>
+                </div>
+
+                <div class="invoice-footer">
+                    <div class="invoice-footer-content">
+                        <p>شكراً لتعاملكم مع كواسر الرياض. هذه الفاتورة صدرت إلكترونياً ولا تحتاج لختم.</p>
+                        <div class="company-stamp sm">
+                            <div class="stamp-inner">
+                                <span>كواسر الرياض</span>
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions no-print">
+                <button class="btn btn-print" onclick="window.print()">
+                    <i class="fas fa-print"></i> طباعة الفاتورة
+                </button>
+                <button class="btn btn-close-modal" onclick="closeModal('invoiceModal')">
+                    <i class="fas fa-times"></i> إغلاق المعاينة
+                </button>
+            </div>
+        </div>
+    </div>
+<script src="translator.js"></script></body>
+
+</html>
+<!-- All Notifications Modal -->
+<div id="allNotificationsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('allNotificationsModal')">&times;</span>
+        <div class="modal-header">
+            <i class="fas fa-bell"></i>
+            <h2>كل الإشعارات</h2>
+            <p>سجل كامل لجميع التنبيهات والنشاطات</p>
+        </div>
+        <div class="all-notifications-container" id="allNotificationsContainer">
+            <!-- Populated by JS -->
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="markAllRead()">تحديد الكل كمقروء</button>
+            <button class="btn btn-outline" onclick="closeModal('allNotificationsModal')">إغلاق</button>
+        </div>
+    </div>
+</div>
+<!-- Call Modal -->
+<div id="callModal" class="modal call-modal">
+    <div class="modal-content call-content">
+        <div class="call-header">
+            <span class="call-status">جاري الاتصال...</span>
+        </div>
+        <div class="call-avatar-container">
+            <img src="" alt="User" id="callAvatar">
+            <div class="pulse-ring"></div>
+        </div>
+        <h3 id="callName">اسم المستخدم</h3>
+        <p id="callType">مكالمة صوتية</p>
+
+        <div class="call-timer" id="callTimer">00:00</div>
+
+        <div class="call-actions">
+            <button class="call-btn mute" onclick="toggleMute(this)"><i class="fas fa-microphone"></i></button>
+            <button class="call-btn end" onclick="endCall()"><i class="fas fa-phone-slash"></i></button>
+            <button class="call-btn speaker" onclick="toggleSpeaker(this)"><i class="fas fa-volume-up"></i></button>
+        </div>
+
+        <!-- Video Container (Hidden by default) -->
+        <div id="videoContainer" class="video-container" style="display: none;">
+            <div class="remote-video">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="local-video">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Add Card Modal -->
+<div id="addCardModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('addCardModal')">&times;</span>
+        <h2>إضافة بطاقة جديدة</h2>
+        <form id="addCardForm" onsubmit="handleAddCard(event)">
+            <div class="form-group">
+                <label>اسم حامل البطاقة</label>
+                <input type="text" required placeholder="الاسم كما يظهر على البطاقة">
+            </div>
+            <div class="form-group">
+                <label>رقم البطاقة</label>
+                <input type="text" required placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>تاريخ الانتهاء</label>
+                    <input type="text" required placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" required placeholder="123" maxlength="3">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">حفظ البطاقة</button>
+        </form>
+    </div>
+</div>

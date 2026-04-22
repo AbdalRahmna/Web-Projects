@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليلات المبيعات الشاملة - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #ca8a04;
+            --accent: #6366f1;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gold-gradient: linear-gradient(135deg, #ca8a04 0%, #ffd700 100%);
+            --dark-gradient: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-gradient);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(202, 138, 4, 0.08) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .nav-back {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #94a3b8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        /* Grid Layout for Charts */
+        .charts-master-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: auto;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .chart-box {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .chart-box:hover {
+            border-color: rgba(202, 138, 4, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chart-box h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-box h3 i {
+            color: var(--secondary);
+        }
+
+        /* Spans for different chart sizes */
+        .span-4 {
+            grid-column: span 4;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-3 {
+            grid-column: span 3;
+        }
+
+        .span-6 {
+            grid-column: span 6;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .large-chart {
+            height: 450px;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .mini-stat {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mini-stat i {
+            width: 50px;
+            height: 50px;
+            background: rgba(202, 138, 4, 0.1);
+            color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .mini-stat div h4 {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .mini-stat div p {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        @media (max-width: 1200px) {
+
+            .span-4,
+            .span-2,
+            .span-3 {
+                grid-column: span 6;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </a>
+            <h1>دراسة المبيعات التحليلية</h1>
+            <p>تحليل معمق وشامل لمبيعات الوحدات في شركة كواسر الرياض</p>
+        </header>
+
+        <section class="time-controls animate"
+            style="margin-bottom: 40px; display: flex; gap: 20px; align-items: center; background: var(--glass); padding: 20px; border-radius: 20px; border: 1px solid var(--glass-border);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-calendar-alt" style="color: var(--secondary);"></i>
+                <span style="font-weight: 700;">إدارة الفترة الزمنية:</span>
+            </div>
+            <select id="yearSelect" class="time-select" onchange="updateDashboardData()">
+                <option value="2026">2026 (الحالي)</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+            </select>
+            <select id="monthSelect" class="time-select" onchange="updateDashboardData()">
+                <option value="all">كل الأشهر</option>
+                <option value="1">يناير</option>
+                <option value="2">فبراير</option>
+                <option value="3">مارس</option>
+                <option value="4">أبريل</option>
+                <option value="5">مايو</option>
+                <option value="6">يونيو</option>
+                <option value="7">يوليو</option>
+                <option value="8">أغسطس</option>
+                <option value="9">سبتمبر</option>
+                <option value="10">أكتوبر</option>
+                <option value="11">نوفمبر</option>
+                <option value="12">ديسمبر</option>
+            </select>
+            <div id="timeStatus" style="margin-right: auto; color: #94a3b8; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> يتم عرض البيانات لعام <span id="displayYear">2026</span>
+            </div>
+        </section>
+
+        <style>
+            .time-select {
+                background: var(--primary);
+                color: #fff;
+                border: 1px solid var(--glass-border);
+                padding: 10px 20px;
+                border-radius: 12px;
+                font-family: inherit;
+                cursor: pointer;
+                outline: none;
+                transition: 0.3s;
+            }
+
+            .time-select:hover {
+                border-color: var(--secondary);
+            }
+        </style>
+
+        <section class="stats-row">
+            <div class="mini-stat">
+                <i class="fas fa-coins"></i>
+                <div>
+                    <h4>إجمالي الإيرادات</h4>
+                    <p>128.5M ر.س</p>
+                </div>
+            </div>
+            <div class="mini-stat">
+                <i class="fas fa-building"></i>
+                <div>
+                    <h4>الوحدات المباعة</h4>
+                    <p>412 وحدة</p>
+                </div>
+            </div>
+            <div class="mini-stat">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>أكثر المناطق مبيعاً</h4>
+                    <p>شمال الرياض</p>
+                </div>
+            </div>
+            <div class="mini-stat">
+                <i class="fas fa-user-check"></i>
+                <div>
+                    <h4>نسبة رضا العملاء</h4>
+                    <p>94%</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="charts-master-grid">
+            <!-- 0. Year-over-Year Comparison -->
+            <div class="chart-box span-6">
+                <h3><i class="fas fa-history"></i> مقارنة المبيعات السنوية (YoY Comparison)</h3>
+                <div class="chart-wrapper large-chart">
+                    <canvas id="yoyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 1. Line Chart: Monthly Trend -->
+            <div class="chart-box span-4">
+                <h3><i class="fas fa-chart-line"></i> اتجاه المبيعات الشهري (Line)</h3>
+                <div class="chart-wrapper large-chart">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 2. Pie Chart: Unit Types -->
+            <div class="chart-box span-2">
+                <h3><i class="fas fa-chart-pie"></i> توزيع أنواع الوحدات (Pie)</h3>
+                <div class="chart-wrapper large-chart">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 3. Bar Chart: Regional Sales -->
+            <div class="chart-box span-3">
+                <h3><i class="fas fa-chart-bar"></i> المبيعات حسب المنطقة (Bar)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 4. Radar Chart: Performance Metrics -->
+            <div class="chart-box span-3">
+                <h3><i class="fas fa-bullseye"></i> مؤشرات الأداء (Radar)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 5. Polar Area: Quarterly Distribution -->
+            <div class="chart-box span-2">
+                <h3><i class="fas fa-compass"></i> التوزيع الربع سنوي (Polar)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="polarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 6. Histogram: Price Distribution -->
+            <div class="chart-box span-4">
+                <h3><i class="fas fa-stream"></i> توزيع فئات الأسعار (Histogram)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 7. Doughnut: Payment Methods -->
+            <div class="chart-box span-2">
+                <h3><i class="fas fa-credit-card"></i> طرق السداد (Doughnut)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 8. Scatter: Price vs Area -->
+            <div class="chart-box span-4">
+                <h3><i class="fas fa-braille"></i> العلاقة بين المساحة والسعر (Scatter)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Chart Defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Cairo';
+
+        let charts = {};
+
+        // Mock Data for different years
+        const dataStore = {
+            '2026': {
+                sales: [12, 19, 15, 25, 22, 30, 28, 35, 32, 40, 38, 45],
+                units: [40, 30, 15, 15],
+                regional: [150, 90, 60, 40, 30],
+                stats: { revenue: '128.5M', units: '412', region: 'شمال الرياض', satisfaction: '94%' }
+            },
+            '2025': {
+                sales: [10, 15, 12, 20, 18, 25, 22, 28, 25, 35, 30, 38],
+                units: [35, 35, 20, 10],
+                regional: [130, 80, 50, 35, 25],
+                stats: { revenue: '105.2M', units: '345', region: 'وسط الرياض', satisfaction: '92%' }
+            },
+            '2024': {
+                sales: [8, 12, 10, 15, 14, 20, 18, 22, 20, 28, 25, 30],
+                units: [30, 40, 20, 10],
+                regional: [110, 70, 40, 30, 20],
+                stats: { revenue: '88.4M', units: '290', region: 'شرق الرياض', satisfaction: '90%' }
+            }
+        };
+
+        function initCharts() {
+            // 0. YoY Comparison (Bar + Line)
+            charts.yoy = new Chart(document.getElementById('yoyChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [
+                        {
+                            label: '2026',
+                            data: dataStore['2026'].sales,
+                            backgroundColor: 'rgba(202, 138, 4, 0.7)',
+                            borderColor: '#ca8a04',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2025',
+                            data: dataStore['2025'].sales,
+                            backgroundColor: 'rgba(99, 102, 241, 0.5)',
+                            borderColor: '#6366f1',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'نمو المبيعات (%)',
+                            data: dataStore['2026'].sales.map((v, i) => ((v - dataStore['2025'].sales[i]) / dataStore['2025'].sales[i] * 100).toFixed(1)),
+                            type: 'line',
+                            borderColor: '#10b981',
+                            borderWidth: 3,
+                            yAxisID: 'y1',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { title: { display: true, text: 'المبيعات (مليون)' } },
+                        y1: { position: 'right', title: { display: true, text: 'نسبة النمو (%)' }, grid: { drawOnChartArea: false } }
+                    }
+                }
+            });
+
+            // 1. Line Chart
+            charts.line = new Chart(document.getElementById('lineChart'), {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [{
+                        label: 'المبيعات (مليون)',
+                        data: dataStore['2026'].sales,
+                        borderColor: '#ca8a04',
+                        backgroundColor: 'rgba(202, 138, 4, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 2. Pie Chart
+            charts.pie = new Chart(document.getElementById('pieChart'), {
+                type: 'pie',
+                data: {
+                    labels: ['سكني', 'تجاري', 'صناعي', 'إداري'],
+                    datasets: [{
+                        data: dataStore['2026'].units,
+                        backgroundColor: ['#ca8a04', '#6366f1', '#10b981', '#f43f5e']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 3. Bar Chart
+            charts.bar = new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['الرياض', 'جدة', 'الدمام', 'مكة', 'المدينة'],
+                    datasets: [{
+                        label: 'عدد الوحدات',
+                        data: dataStore['2026'].regional,
+                        backgroundColor: '#6366f1'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 4. Radar Chart
+            charts.radar = new Chart(document.getElementById('radarChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['الجودة', 'السعر', 'الموقع', 'التصميم', 'الخدمات'],
+                    datasets: [{
+                        label: 'تقييم الوحدات',
+                        data: [90, 75, 95, 85, 80],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 5. Polar Area
+            charts.polar = new Chart(document.getElementById('polarChart'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{
+                        data: [25, 35, 20, 45],
+                        backgroundColor: ['#ca8a04', '#6366f1', '#10b981', '#f43f5e']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 6. Histogram
+            charts.histogram = new Chart(document.getElementById('histogramChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['< 500k', '500k-1M', '1M-2M', '2M-5M', '5M+'],
+                    datasets: [{
+                        label: 'توزيع الأسعار',
+                        data: [20, 45, 80, 35, 15],
+                        backgroundColor: '#ca8a04'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 7. Doughnut
+            charts.doughnut = new Chart(document.getElementById('doughnutChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['كاش', 'تمويل عقاري', 'أقساط'],
+                    datasets: [{
+                        data: [30, 50, 20],
+                        backgroundColor: ['#10b981', '#6366f1', '#ca8a04']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
+            });
+
+            // 8. Scatter
+            charts.scatter = new Chart(document.getElementById('scatterChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'السعر مقابل المساحة',
+                        data: [
+                            { x: 200, y: 800000 }, { x: 350, y: 1500000 }, { x: 500, y: 2200000 },
+                            { x: 150, y: 600000 }, { x: 600, y: 3500000 }, { x: 400, y: 1800000 }
+                        ],
+                        backgroundColor: '#ca8a04'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'المساحة (م2)' } },
+                        y: { title: { display: true, text: 'السعر (ر.س)' } }
+                    }
+                }
+            });
+        }
+
+        function updateDashboardData() {
+            const year = document.getElementById('yearSelect').value;
+            const month = document.getElementById('monthSelect').value;
+            const yearData = dataStore[year];
+
+            // Update Display Text
+            document.getElementById('displayYear').textContent = year;
+
+            // Update Stats Row
+            const stats = document.querySelectorAll('.mini-stat p');
+            stats[0].textContent = yearData.stats.revenue + ' ر.س';
+            stats[1].textContent = yearData.stats.units + ' وحدة';
+            stats[2].textContent = yearData.stats.region;
+            stats[3].textContent = yearData.stats.satisfaction;
+
+            // Update Charts
+            let filteredSales = [...yearData.sales];
+            if (month !== 'all') {
+                const mIdx = parseInt(month) - 1;
+                filteredSales = filteredSales.map((v, i) => i === mIdx ? v : 0);
+            }
+
+            charts.line.data.datasets[0].data = filteredSales;
+            charts.line.update();
+
+            charts.pie.data.datasets[0].data = yearData.units;
+            charts.pie.update();
+
+            charts.bar.data.datasets[0].data = yearData.regional;
+            charts.bar.update();
+
+            // Update YoY Chart (always shows comparison)
+            const prevYear = (parseInt(year) - 1).toString();
+            if (dataStore[prevYear]) {
+                charts.yoy.data.datasets[0].label = year;
+                charts.yoy.data.datasets[0].data = yearData.sales;
+                charts.yoy.data.datasets[1].label = prevYear;
+                charts.yoy.data.datasets[1].data = dataStore[prevYear].sales;
+                charts.yoy.data.datasets[2].data = yearData.sales.map((v, i) => {
+                    const prevV = dataStore[prevYear].sales[i];
+                    return ((v - prevV) / prevV * 100).toFixed(1);
+                });
+                charts.yoy.update();
+            }
+        }
+
+        window.onload = () => {
+            initCharts();
+            updateDashboardData();
+        };
+    </script>
+<script src="translator.js"></script></body>
+
+</html>

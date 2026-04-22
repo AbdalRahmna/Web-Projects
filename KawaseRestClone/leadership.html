@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القيادة - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #ca8a04;
+            --secondary-light: #eab308;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+            --gold-gradient: linear-gradient(135deg, #ca8a04 0%, #ffd700 100%);
+            --dark-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: var(--dark-gradient);
+            padding: 100px 0 150px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* CEO Section */
+        .ceo-section {
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 80px;
+        }
+
+        .ceo-card {
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid rgba(202, 138, 4, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .ceo-image {
+            flex: 1;
+            min-height: 400px;
+            background: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;
+            position: relative;
+        }
+
+        .ceo-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1));
+        }
+
+        .ceo-info {
+            flex: 1.2;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ceo-badge {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--primary-color);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+
+        .ceo-info h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .ceo-info h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .ceo-info p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .ceo-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .ceo-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .ceo-social a:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* Department Heads Grid */
+        .heads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .head-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .head-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gold-gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .head-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(202, 138, 4, 0.1);
+        }
+
+        .head-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .head-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            padding: 8px;
+            border: 2px solid #f1f5f9;
+            position: relative;
+        }
+
+        .head-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .head-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .head-card span {
+            display: block;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .head-dept-badge {
+            background: #f1f5f9;
+            color: var(--text-light);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-back {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .nav-back:hover {
+            color: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 992px) {
+            .ceo-card {
+                flex-direction: column;
+            }
+
+            .ceo-image {
+                min-height: 300px;
+            }
+
+            .ceo-info {
+                padding: 40px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="container">
+            <a href="honor-gate.html" class="nav-back">
+                <i class="fas fa-award"></i> بوابة التميز
+            </a>
+            <h1>قيادة كواسر الرياض</h1>
+            <p>نخبة من الكفاءات والخبرات تقود مسيرة النجاح والابتكار في عالم المقاولات المعمارية</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- CEO Section -->
+        <section class="ceo-section">
+            <div class="ceo-card">
+                <div class="ceo-image"></div>
+                <div class="ceo-info">
+                    <span class="ceo-badge">القيادة العليا</span>
+                    <h2>أ. عبدالرحمن حبيشي</h2>
+                    <h3>رئيس مجلس الإدارة & رئيس قسم تقنية المعلومات</h3>
+                    <p>"رؤيتنا تتجاوز مجرد البناء؛ نحن نصمم المستقبل ونضع معايير جديدة للابتكار الهندسي والتقني في
+                        المملكة العربية السعودية. الالتزام بالجودة هو هويتنا."</p>
+                    <div class="ceo-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department Heads Grid -->
+        <section class="heads-grid">
+            <!-- Engineering -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Head of Engineering">
+                </div>
+                <h4>م. خالد المنصور</h4>
+                <span>مدير الإدارة الهندسية</span>
+                <div class="head-dept-badge">قسم الهندسة</div>
+            </div>
+
+            <!-- HR -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Head of HR">
+                </div>
+                <h4>أ. نورة السبيعي</h4>
+                <span>مديرة الموارد البشرية</span>
+                <div class="head-dept-badge">الموارد البشرية</div>
+            </div>
+
+            <!-- Finance -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="Head of Finance">
+                </div>
+                <h4>أ. محمد القحطاني</h4>
+                <span>المدير المالي</span>
+                <div class="head-dept-badge">المحاسبة والمالية</div>
+            </div>
+
+            <!-- Projects -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Head of Projects">
+                </div>
+                <h4>م. فهد العتيبي</h4>
+                <span>مدير إدارة المشاريع</span>
+                <div class="head-dept-badge">إدارة المشاريع</div>
+            </div>
+
+            <!-- Sales -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Head of Sales">
+                </div>
+                <h4>أ. سارة الدوسري</h4>
+                <span>مديرة المبيعات والتسويق</span>
+                <div class="head-dept-badge">المبيعات والتسويق</div>
+            </div>
+
+            <!-- Legal -->
+            <div class="head-card">
+                <div class="head-image">
+                    <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Head of Legal">
+                </div>
+                <h4>المستشار علي الحربي</h4>
+                <span>مدير الإدارة القانونية</span>
+                <div class="head-dept-badge">الإدارة القانونية</div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 40px; color: var(--text-light); font-size: 0.9rem;">
+        <p>&copy; 2024 كواسر الرياض للمقاولات المعمارية. جميع الحقوق محفوظة.</p>
+    </footer>
+<script src="translator.js"></script></body>
+
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفضل الموظفين - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: #f0f2f5;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: auto;
+            min-height: 100vh;
+        }
+
+        .tree-container {
+            padding: 80px 40px;
+            min-width: fit-content;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 1);
+            letter-spacing: -1px;
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Tree Structure */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .root-node {
+            background: linear-gradient(135deg, #0f172a, #334155);
+            color: white;
+            padding: 25px 60px;
+            border-radius: 100px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            z-index: 20;
+            margin-bottom: 60px;
+            position: relative;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .root-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.35);
+        }
+
+        /* Connector from Root */
+        .root-node::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 60px;
+            background: linear-gradient(to bottom, #334155, #cbd5e1);
+        }
+
+        .departments-wrapper {
+            display: flex;
+            gap: 60px;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        /* Horizontal Connector Bar */
+        .departments-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 300px);
+            /* Adjust based on width */
+            height: 4px;
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .dept-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 320px;
+        }
+
+        /* Connector to Dept Node */
+        .dept-column::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 20px;
+            background: #cbd5e1;
+        }
+
+        .dept-header {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 5;
+            border-top: 5px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .dept-header:hover {
+            transform: translateY(-5px);
+        }
+
+        .dept-header h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .dept-header i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Connector from Dept Header to List */
+        .dept-header::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: #e2e8f0;
+        }
+
+        .employees-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Vertical Line through stack */
+        .employees-stack::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #f1f5f9;
+            z-index: 0;
+        }
+
+        .emp-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .emp-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .emp-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .emp-info {
+            flex-grow: 1;
+        }
+
+        .emp-info h4 {
+            font-size: 0.95rem;
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .emp-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            display: block;
+        }
+
+        /* Top 3 Styling */
+        .emp-card.rank-1 {
+            background: linear-gradient(135deg, #fff, #fff9e6);
+            border: 2px solid var(--gold);
+            transform: scale(1.05);
+            margin-bottom: 10px;
+        }
+
+        .emp-card.rank-1::after {
+            content: '👑';
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .emp-card.rank-2 {
+            border-left: 4px solid var(--silver);
+        }
+
+        .emp-card.rank-3 {
+            border-left: 4px solid var(--bronze);
+        }
+
+        .rank-number {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            font-weight: 900;
+            opacity: 0.1;
+            font-style: italic;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .departments-wrapper {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .departments-wrapper::before {
+                display: none;
+            }
+
+            .dept-column::before {
+                display: none;
+            }
+
+            .dept-column {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tree-container">
+        <div class="page-header">
+            <h1><i class="fas fa-crown" style="color: var(--gold);"></i> قادة التميز</h1>
+            <p>شجرة المبدعين - أفضل الكفاءات في كواسر الرياض</p>
+            <div style="margin-top: 30px;">
+                <a href="honor-gate.html" class="btn btn-primary" style="border-radius: 50px; padding: 10px 30px;">
+                    <i class="fas fa-award"></i> بوابة التميز
+                </a>
+            </div>
+        </div>
+
+        <div class="tree">
+            <div class="root-node">
+                <i class="fas fa-building"></i> كواسر الرياض
+            </div>
+
+            <div class="departments-wrapper" id="treeContainer">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="employees.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadEmployees === 'function') loadEmployees();
+
+            const treeContainer = document.getElementById('treeContainer');
+            treeContainer.innerHTML = '';
+
+            const departments = {};
+            employees.forEach(emp => {
+                if (!departments[emp.department]) departments[emp.department] = [];
+                departments[emp.department].push(emp);
+            });
+
+            const deptKeys = Object.keys(departments);
+            if (deptKeys.length === 0) {
+                treeContainer.innerHTML = `
+                    <div style="text-align: center; color: var(--text-light); padding: 40px; width: 100%;">
+                        <i class="fas fa-users-slash" style="font-size: 3rem; margin-bottom: 15px; color: var(--silver);"></i>
+                        <p>لا توجد بيانات موظفين لعرضها حالياً.</p>
+                        <button onclick="generateEmployees(); location.reload();" class="btn btn-primary" style="margin-top: 15px; border-radius: 50px;">
+                            <i class="fas fa-sync"></i> توليد بيانات تجريبية
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            deptKeys.forEach((deptName, index) => {
+                // Deterministic sort for demo
+                const sortedEmps = departments[deptName]
+                    .sort((a, b) => (b.id * 17 % 100) - (a.id * 17 % 100))
+                    .slice(0, 10);
+
+                const deptCol = document.createElement('div');
+                deptCol.className = 'dept-column';
+
+                let icon = 'fa-briefcase';
+                if (deptName.includes('هندس')) icon = 'fa-drafting-compass';
+                if (deptName.includes('بشرية')) icon = 'fa-user-tie';
+                if (deptName.includes('مالية')) icon = 'fa-coins';
+                if (deptName.includes('تقنية')) icon = 'fa-laptop-code';
+                if (deptName.includes('قانون')) icon = 'fa-gavel';
+                if (deptName.includes('مبيعات')) icon = 'fa-bullhorn';
+
+                let employeesHtml = '';
+                sortedEmps.forEach((emp, i) => {
+                    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+                    employeesHtml += `
+                        <div class="emp-card ${rankClass}" style="animation: fadeInUp 0.5s ease backwards ${i * 0.1}s">
+                            <span class="rank-number">#${i + 1}</span>
+                            <img src="${emp.avatar}" alt="${emp.name}">
+                            <div class="emp-info">
+                                <h4>${emp.name}</h4>
+                                <span>${emp.role}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                deptCol.innerHTML = `
+                    <div class="dept-header">
+                        <i class="fas ${icon}"></i>
+                        <h2>${deptName}</h2>
+                    </div>
+                    <div class="employees-stack">
+                        ${employeesHtml}
+                    </div>
+                `;
+
+                treeContainer.appendChild(deptCol);
+            });
+
+            // Adjust connector width dynamically
+            const wrapper = document.querySelector('.departments-wrapper');
+            if (wrapper && window.innerWidth > 1400) {
+                // Logic to set width if needed, but CSS calc usually works
+            }
+        });
+    </script>
+<script src="translator.js"></script></body>
+
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80">
+    <!-- Architectural Background Box -->
+    <rect width="240" height="80" rx="12" fill="#0f172a"/>
+    <!-- Decorative Gold Border/Accent -->
+    <rect x="5" y="5" width="230" height="70" rx="8" fill="none" stroke="#ca8a04" stroke-width="2" opacity="0.5"/>
+    <!-- Brand Name in Arabic - Bold Architectural Style -->
+    <text x="120" y="45" dominant-baseline="central" text-anchor="middle" font-family="'Cairo', Arial, sans-serif" font-size="32" font-weight="900" fill="#ca8a04">كواسر الرياض</text>
+    <!-- Subtitle or Accent Line -->
+    <rect x="60" y="60" width="120" height="2" fill="#ca8a04" opacity="0.8"/>
+</svg>

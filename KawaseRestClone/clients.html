@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة العملاء - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        /* Specific Styles for Clients Page */
+        body {
+            background-color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .clients-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .clients-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            color: var(--text-light);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            background: #fff;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.1);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        /* Clients Grid/Table */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .client-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .client-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(202, 138, 4, 0.2);
+        }
+
+        .client-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .client-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f1f5f9;
+        }
+
+        .client-info h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .client-info .id-badge {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .client-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        .stat-box strong {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .project-preview {
+            margin-bottom: 20px;
+        }
+
+        .project-preview h4 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(13, 138, 188, 0.1);
+            color: var(--primary-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .client-actions {
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-view {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .btn-view:hover {
+            background: #bae6fd;
+        }
+
+        .btn-edit {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .btn-edit:hover {
+            background: #dcfce7;
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+        }
+
+        /* Modal Styles */
+        .client-modal {
+            max-width: 800px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-completed {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clients-container">
+        <!-- Header -->
+        <div class="clients-header">
+            <div class="header-title">
+                <h1>إدارة العملاء والمشاريع</h1>
+                <p>قاعدة بيانات شاملة لـ <span id="totalClientsCount">0</span> عميل</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="clientSearch" placeholder="بحث باسم العميل، المشروع، أو رقم الهاتف..."
+                        onkeyup="applyFilters()">
+                </div>
+
+                <!-- Filter Button & Dropdown -->
+                <div class="filter-wrapper" style="position: relative;">
+                    <button class="btn btn-outline" onclick="toggleFilterMenu()" id="filterBtn">
+                        <i class="fas fa-filter"></i> تصفية
+                    </button>
+
+                    <div id="filterMenu" class="filter-dropdown">
+                        <div class="filter-header">
+                            <h4>خيارات التصفية</h4>
+                            <span onclick="toggleFilterMenu()" style="cursor:pointer;"><i
+                                    class="fas fa-times"></i></span>
+                        </div>
+
+                        <div class="filter-item">
+                            <label>المدينة</label>
+                            <select id="filterCity" class="form-select" onchange="applyFilters()">
+                                <option value="">كل المدن</option>
+                                <option>الرياض</option>
+                                <option>جدة</option>
+                                <option>الدمام</option>
+                                <option>مكة</option>
+                                <option>المدينة</option>
+                                <option>الخبر</option>
+                                <option>أبها</option>
+                                <option>تبوك</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-item">
+                            <label>نوع المشروع</label>
+                            <select id="filterType" class="form-select" onchange="applyFilters()">
+                                <option value="">كل الأنواع</option>
+                                <option>فيلا سكنية</option>
+                                <option>مبنى تجاري</option>
+                                <option>مجمع سكني</option>
+                                <option>ترميم قصر</option>
+                                <option>تطوير واجهة</option>
+                                <option>تصميم داخلي</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-item">
+                            <label>حالة المشروع</label>
+                            <select id="filterStatus" class="form-select" onchange="applyFilters()">
+                                <option value="">كل الحالات</option>
+                                <option value="active">جاري التنفيذ</option>
+                                <option value="pending">قيد الدراسة</option>
+                                <option value="completed">مكتمل</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-sm btn-secondary" onclick="resetFilters()"
+                            style="width:100%; margin-top:10px;">
+                            إعادة تعيين
+                        </button>
+                    </div>
+                </div>
+
+                <style>
+                    /* Filter Dropdown Styles */
+                    .filter-dropdown {
+                        display: none;
+                        position: absolute;
+                        top: 110%;
+                        left: 0;
+                        background: #fff;
+                        border-radius: 16px;
+                        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+                        padding: 20px;
+                        width: 280px;
+                        z-index: 100;
+                        border: 1px solid #f1f5f9;
+                        animation: fadeInDown 0.2s ease;
+                    }
+
+                    .filter-dropdown.show {
+                        display: block;
+                    }
+
+                    .filter-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 15px;
+                        padding-bottom: 10px;
+                        border-bottom: 1px solid #f1f5f9;
+                    }
+
+                    .filter-header h4 {
+                        margin: 0;
+                        font-size: 1rem;
+                        color: #1e293b;
+                    }
+
+                    .filter-item {
+                        margin-bottom: 15px;
+                    }
+
+                    .filter-item label {
+                        display: block;
+                        font-size: 0.8rem;
+                        color: #64748b;
+                        margin-bottom: 5px;
+                        font-weight: 600;
+                    }
+
+                    .filter-item .form-select {
+                        width: 100%;
+                        padding: 10px 15px;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 12px;
+                        background: #f8fafc;
+                        color: #64748b;
+                        cursor: pointer;
+                        outline: none;
+                        transition: all 0.3s;
+                    }
+
+                    .filter-item .form-select:focus {
+                        background: #fff;
+                        border-color: var(--secondary-color);
+                        box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.1);
+                    }
+
+                    @keyframes fadeInDown {
+                        from {
+                            opacity: 0;
+                            transform: translateY(-10px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                </style>
+                <button class="btn btn-primary" onclick="openAddClientModal()">
+                    <i class="fas fa-plus"></i> إضافة عميل جديد
+                </button>
+                <a href="gate.html" class="btn btn-outline"
+                    style="border-color: var(--secondary-color); color: var(--secondary-color); font-weight: 800;">
+                    <i class="fas fa-door-open"></i> بوابة الإدارة
+                </a>
+                <a href="index.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+            </div>
+        </div>
+
+        <!-- Recently Viewed Linked List -->
+        <div class="recently-viewed-section" style="display: none;">
+            <h3><i class="fas fa-history"></i> تم الوصول إليها مؤخراً (Linked List)</h3>
+            <div class="recently-viewed-list">
+                <!-- Populated by linked-list.js -->
+            </div>
+        </div>
+
+        <!-- Clients Grid -->
+        <div class="clients-grid" id="clientsGrid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Client Detail/Edit Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content client-modal">
+            <span class="close-modal" onclick="closeClientModal()">&times;</span>
+            <h2 id="modalTitle" style="margin-bottom: 25px; color: var(--primary-color);">بيانات العميل</h2>
+
+            <form id="clientForm" onsubmit="handleClientSubmit(event)">
+                <input type="hidden" id="clientId">
+
+                <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: var(--secondary-color);">المعلومات الشخصية
+                </h3>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="clientName" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="clientPhone" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="clientEmail" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>المدينة</label>
+                        <input type="text" id="clientCity" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة الشخصية</label>
+                        <input type="url" id="clientAvatar" class="form-control"
+                            placeholder="https://example.com/photo.jpg">
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.1rem; margin: 20px 0 15px; color: var(--secondary-color);">تفاصيل المشروع</h3>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>اسم المشروع</label>
+                        <input type="text" id="projectTitle" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع المشروع</label>
+                        <select id="projectType" class="form-control">
+                            <option value="residential">فيلا سكنية</option>
+                            <option value="commercial">مبنى تجاري</option>
+                            <option value="industrial">منشأة صناعية</option>
+                            <option value="renovation">ترميم وتجديد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الميزانية التقديرية (ر.س)</label>
+                        <input type="number" id="projectBudget" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>حالة المشروع</label>
+                        <select id="projectStatus" class="form-control">
+                            <option value="active">جاري التنفيذ</option>
+                            <option value="pending">قيد الدراسة</option>
+                            <option value="completed">مكتمل</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ملاحظات إضافية</label>
+                    <textarea id="clientNotes" rows="3" class="form-control"></textarea>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary btn-block">حفظ البيانات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="linked-list.js"></script>
+    <script src="clients.js"></script>
+    <script src="script.js"></script> <!-- Reuse toast and other utilities -->
+<script src="translator.js"></script></body>
+
+</html>

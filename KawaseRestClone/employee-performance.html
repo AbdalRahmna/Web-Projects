@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنجازات الموظفين - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #ca8a04;
+            --accent: #10b981;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gold-gradient: linear-gradient(135deg, #ca8a04 0%, #ffd700 100%);
+            --dark-gradient: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-gradient);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .nav-back {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #94a3b8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        /* Controls Section */
+        .controls-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-group label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        select,
+        input {
+            background: var(--primary);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: inherit;
+            outline: none;
+            min-width: 200px;
+        }
+
+        select:focus {
+            border-color: var(--secondary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(202, 138, 4, 0.1);
+            color: var(--secondary);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h4 {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Charts Layout */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 25px;
+        }
+
+        .chart-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .span-3 {
+            grid-column: span 3;
+        }
+
+        .span-4 {
+            grid-column: span 4;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-6 {
+            grid-column: span 6;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 350px;
+        }
+
+        /* Employee Profile Card */
+        .profile-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+            object-fit: cover;
+        }
+
+        .profile-details h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .profile-details p {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 1200px) {
+
+            .span-3,
+            .span-4,
+            .span-2 {
+                grid-column: span 6;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <a href="gate.html" class="nav-back">
+                <i class="fas fa-arrow-right"></i> العودة للبوابة
+            </a>
+            <h1>تحليل إنجازات الموظفين</h1>
+            <p>دراسة إحصائية شاملة للمهام المنجزة والأداء الوظيفي</p>
+        </header>
+
+        <!-- Profile & Controls -->
+        <section class="profile-card">
+            <img id="empAvatar" src="https://randomuser.me/api/portraits/men/1.jpg" alt="Employee" class="profile-img">
+            <div class="profile-details">
+                <h2 id="empName">م. خالد المنصور</h2>
+                <p id="empRole">مدير الإدارة الهندسية</p>
+            </div>
+            <div class="controls-section"
+                style="margin-bottom: 0; margin-right: auto; background: none; border: none; padding: 0;">
+                <div class="control-group">
+                    <label>القسم</label>
+                    <select id="deptSelect" onchange="filterEmployees()">
+                        <option value="all">كل الأقسام</option>
+                        <option value="engineering">الإدارة الهندسية</option>
+                        <option value="hr">الموارد البشرية</option>
+                        <option value="it">تقنية المعلومات</option>
+                        <option value="sales">المبيعات</option>
+                        <option value="finance">المالية</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>اختر الموظف</label>
+                    <select id="employeeSelect" onchange="updateEmployee()">
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>السنة</label>
+                    <select id="yearSelect" onchange="updateData()">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                <div class="stat-info">
+                    <h4>إجمالي المهام</h4>
+                    <p id="totalTasks">156</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h4>المهام المكتملة</h4>
+                    <p id="completedTasks">142</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                <div class="stat-info">
+                    <h4>نسبة الإنجاز</h4>
+                    <p id="achievementRate">91%</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h4>متوسط وقت التنفيذ</h4>
+                    <p id="avgTime">3.2 يوم</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <div class="charts-container">
+            <!-- 1. Task Completion Trend (Line) -->
+            <div class="chart-box span-4">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> منحنى الإنجاز الشهري</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="taskTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 2. Task Categories (Doughnut) -->
+            <div class="chart-box span-2">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> توزيع أنواع المهام</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="taskTypeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 3. Skills Radar (Radar) -->
+            <div class="chart-box span-3">
+                <div class="chart-header">
+                    <h3><i class="fas fa-bullseye"></i> مهارات الموظف</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="skillsRadarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 4. Completion vs Target (Bar) -->
+            <div class="chart-box span-3">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar"></i> الإنجاز مقابل المستهدف</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="targetBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 5. Task Status (Polar Area) -->
+            <div class="chart-box span-2">
+                <div class="chart-header">
+                    <h3><i class="fas fa-compass"></i> حالة المهام الراهنة</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="statusPolarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 7. Task Priority (Pie) -->
+            <div class="chart-box span-2">
+                <div class="chart-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> توزيع الأولويات</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="priorityPieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 8. Task Complexity vs Time (Scatter) -->
+            <div class="chart-box span-4">
+                <div class="chart-header">
+                    <h3><i class="fas fa-project-diagram"></i> العلاقة بين الصعوبة ووقت التنفيذ</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="complexityScatterChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 9. Task Impact Analysis (Bubble) -->
+            <div class="chart-box span-3">
+                <div class="chart-header">
+                    <h3><i class="fas fa-rocket"></i> تحليل أثر المهام (Bubble)</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="impactBubbleChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 10. Workload Pipeline (Funnel) -->
+            <div class="chart-box span-3">
+                <div class="chart-header">
+                    <h3><i class="fas fa-filter"></i> مسار تدفق العمل (Funnel)</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="funnelChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 11. Activity Heatmap -->
+            <div class="chart-box span-6">
+                <div class="chart-header">
+                    <h3><i class="fas fa-th"></i> خريطة النشاط السنوية (Activity Heatmap)</h3>
+                </div>
+                <div id="heatmapContainer"
+                    style="display: grid; grid-template-columns: repeat(53, 1fr); gap: 4px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 15px;">
+                    <!-- Heatmap cells will be generated by JS -->
+                </div>
+                <div
+                    style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; font-size: 0.8rem; color: #94a3b8;">
+                    <span>أقل نشاطاً</span>
+                    <div style="width: 12px; height: 12px; background: rgba(202, 138, 4, 0.1); border-radius: 2px;">
+                    </div>
+                    <div style="width: 12px; height: 12px; background: rgba(202, 138, 4, 0.3); border-radius: 2px;">
+                    </div>
+                    <div style="width: 12px; height: 12px; background: rgba(202, 138, 4, 0.6); border-radius: 2px;">
+                    </div>
+                    <div style="width: 12px; height: 12px; background: rgba(202, 138, 4, 1); border-radius: 2px;"></div>
+                    <span>أكثر نشاطاً</span>
+                </div>
+            </div>
+
+            <!-- 6. Monthly Comparison (Bar) -->
+            <div class="chart-box span-6">
+                <div class="chart-header">
+                    <h3><i class="fas fa-columns"></i> مقارنة الأداء (العام الحالي vs السابق)</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Cairo';
+
+        let charts = {};
+
+        const employeeData = {
+            // Engineering
+            '1': { name: 'م. خالد المنصور', role: 'مدير الإدارة الهندسية', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/1.jpg' },
+            '5': { name: 'م. فهد العتيبي', role: 'مهندس إنشائي أول', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/5.jpg' },
+            '6': { name: 'م. سلطان الشمري', role: 'مهندس معماري', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/6.jpg' },
+            '7': { name: 'م. بندر المطيري', role: 'مهندس مدني', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/7.jpg' },
+            '8': { name: 'م. فيصل الحربي', role: 'مهندس ميكانيك', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/8.jpg' },
+            '9': { name: 'م. تركي القحطاني', role: 'مهندس كهرباء', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/9.jpg' },
+            '10': { name: 'م. مشعل الدوسري', role: 'مراقب جودة', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/10.jpg' },
+            '11': { name: 'م. نايف السبيعي', role: 'مخطط مشاريع', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/11.jpg' },
+            '12': { name: 'م. ريان الغامدي', role: 'مهندس مساحة', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/12.jpg' },
+            '13': { name: 'م. وليد الزهراني', role: 'مساعد مهندس', dept: 'engineering', avatar: 'https://randomuser.me/api/portraits/men/13.jpg' },
+
+            // HR
+            '2': { name: 'أ. نورة السبيعي', role: 'مديرة الموارد البشرية', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/1.jpg' },
+            '14': { name: 'أ. منيرة الحربي', role: 'أخصائي توظيف', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/3.jpg' },
+            '15': { name: 'أ. حصة القحطاني', role: 'مسؤول رواتب', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/4.jpg' },
+            '16': { name: 'أ. لولوة الدوسري', role: 'أخصائي تدريب', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/5.jpg' },
+            '17': { name: 'أ. سارة العتيبي', role: 'منسق علاقات موظفين', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/6.jpg' },
+            '18': { name: 'أ. ريم الشمري', role: 'أخصائي تطوير تنظيمي', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/7.jpg' },
+            '19': { name: 'أ. مضاوي المطيري', role: 'مسؤول شؤون قانونية', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/8.jpg' },
+            '20': { name: 'أ. نجد الغامدي', role: 'أخصائي أداء', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/9.jpg' },
+            '21': { name: 'أ. جواهر الزهراني', role: 'منسق إداري', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/10.jpg' },
+            '22': { name: 'أ. دلال السبيعي', role: 'مساعد إداري', dept: 'hr', avatar: 'https://randomuser.me/api/portraits/women/11.jpg' },
+
+            // IT
+            '3': { name: 'م. أحمد العتيبي', role: 'رئيس قسم تقنية المعلومات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/2.jpg' },
+            '23': { name: 'م. سامي الحربي', role: 'مطور برمجيات أول', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/14.jpg' },
+            '24': { name: 'م. عادل القحطاني', role: 'مهندس أمن سيبراني', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/15.jpg' },
+            '25': { name: 'م. ماجد الدوسري', role: 'مدير قواعد بيانات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/16.jpg' },
+            '26': { name: 'م. رائد المطيري', role: 'مهندس شبكات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/17.jpg' },
+            '27': { name: 'م. زياد الشمري', role: 'مطور واجهات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/18.jpg' },
+            '28': { name: 'م. هاني الغامدي', role: 'مطور تطبيقات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/19.jpg' },
+            '29': { name: 'م. فؤاد الزهراني', role: 'أخصائي دعم فني', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/20.jpg' },
+            '30': { name: 'م. لؤي السبيعي', role: 'محلل نظم', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/21.jpg' },
+            '31': { name: 'م. وائل الحربي', role: 'مختبر برمجيات', dept: 'it', avatar: 'https://randomuser.me/api/portraits/men/22.jpg' },
+
+            // Sales
+            '4': { name: 'أ. سارة الشمري', role: 'مديرة المبيعات', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/2.jpg' },
+            '32': { name: 'أ. خالد الحربي', role: 'مشرف مبيعات', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/men/23.jpg' },
+            '33': { name: 'أ. ناصر القحطاني', role: 'أخصائي مبيعات عقارية', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/men/24.jpg' },
+            '34': { name: 'أ. محمد الدوسري', role: 'مسؤول علاقات عملاء', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/men/25.jpg' },
+            '35': { name: 'أ. فهد المطيري', role: 'محلل مبيعات', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/men/26.jpg' },
+            '36': { name: 'أ. ريم العتيبي', role: 'أخصائي تسويق', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/12.jpg' },
+            '37': { name: 'أ. أمل الشمري', role: 'منسق مبيعات', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/13.jpg' },
+            '38': { name: 'أ. هند الغامدي', role: 'مسؤول مبيعات أول', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/14.jpg' },
+            '39': { name: 'أ. مها الزهراني', role: 'أخصائي تطوير أعمال', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/15.jpg' },
+            '40': { name: 'أ. ليلى السبيعي', role: 'مساعد مبيعات', dept: 'sales', avatar: 'https://randomuser.me/api/portraits/women/16.jpg' },
+
+            // Finance
+            '41': { name: 'أ. إبراهيم الحربي', role: 'المدير المالي', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/men/27.jpg' },
+            '42': { name: 'أ. صالح القحطاني', role: 'رئيس حسابات', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/men/28.jpg' },
+            '43': { name: 'أ. عبد الله الدوسري', role: 'محاسب أول', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/men/29.jpg' },
+            '44': { name: 'أ. عمر المطيري', role: 'محلل مالي', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/men/30.jpg' },
+            '45': { name: 'أ. يوسف العتيبي', role: 'مدقق داخلي', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/men/31.jpg' },
+            '46': { name: 'أ. مريم الشمري', role: 'محاسب تكاليف', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/women/17.jpg' },
+            '47': { name: 'أ. نورة الغامدي', role: 'أخصائي ضرائب', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/women/18.jpg' },
+            '48': { name: 'أ. سحر الزهراني', role: 'أمين صندوق', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/women/19.jpg' },
+            '49': { name: 'أ. غادة السبيعي', role: 'محاسب رواتب', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/women/20.jpg' },
+            '50': { name: 'أ. عهود الحربي', role: 'مساعد محاسب', dept: 'finance', avatar: 'https://randomuser.me/api/portraits/women/21.jpg' }
+        };
+
+        function filterEmployees() {
+            const dept = document.getElementById('deptSelect').value;
+            const select = document.getElementById('employeeSelect');
+            select.innerHTML = '';
+
+            Object.keys(employeeData).forEach(id => {
+                const emp = employeeData[id];
+                if (dept === 'all' || emp.dept === dept) {
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = emp.name;
+                    select.appendChild(option);
+                }
+            });
+
+            updateEmployee();
+        }
+
+        const performanceData = {
+            '2026': {
+                tasks: [12, 15, 10, 18, 20, 15, 22, 18, 25, 20, 28, 30],
+                types: [40, 30, 20, 10],
+                skills: [90, 85, 95, 80, 88],
+                targets: [100, 95, 110, 85, 120]
+            },
+            '2025': {
+                tasks: [10, 12, 8, 15, 18, 12, 20, 15, 22, 18, 25, 28],
+                types: [35, 35, 20, 10],
+                skills: [85, 80, 90, 75, 85],
+                targets: [90, 85, 100, 80, 110]
+            }
+        };
+
+        function initCharts() {
+            // 1. Line Chart
+            charts.trend = new Chart(document.getElementById('taskTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [{
+                        label: 'المهام المنجزة',
+                        data: performanceData['2026'].tasks,
+                        borderColor: '#ca8a04',
+                        backgroundColor: 'rgba(202, 138, 4, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 2. Doughnut Chart
+            charts.type = new Chart(document.getElementById('taskTypeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['تخطيط', 'تنفيذ', 'مراجعة', 'إدارة'],
+                    datasets: [{
+                        data: performanceData['2026'].types,
+                        backgroundColor: ['#ca8a04', '#6366f1', '#10b981', '#f43f5e']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
+            });
+
+            // 3. Radar Chart
+            charts.radar = new Chart(document.getElementById('skillsRadarChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['القيادة', 'العمل الجماعي', 'حل المشكلات', 'إدارة الوقت', 'التواصل'],
+                    datasets: [{
+                        label: 'مستوى المهارة',
+                        data: performanceData['2026'].skills,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 4. Bar Chart
+            charts.target = new Chart(document.getElementById('targetBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'السنوي'],
+                    datasets: [{
+                        label: 'الإنجاز الفعلي',
+                        data: [95, 88, 105, 92, 98],
+                        backgroundColor: '#ca8a04'
+                    }, {
+                        label: 'المستهدف',
+                        data: [100, 100, 100, 100, 100],
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 5. Polar Area
+            charts.polar = new Chart(document.getElementById('statusPolarChart'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['مكتمل', 'قيد التنفيذ', 'متأخر', 'ملغي'],
+                    datasets: [{
+                        data: [70, 20, 5, 5],
+                        backgroundColor: ['#10b981', '#6366f1', '#f59e0b', '#ef4444']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 7. Priority Pie
+            charts.priority = new Chart(document.getElementById('priorityPieChart'), {
+                type: 'pie',
+                data: {
+                    labels: ['عالية', 'متوسطة', 'منخفضة'],
+                    datasets: [{
+                        data: [30, 50, 20],
+                        backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 8. Complexity Scatter
+            charts.complexity = new Chart(document.getElementById('complexityScatterChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'المهام',
+                        data: [
+                            { x: 2, y: 1 }, { x: 4, y: 3 }, { x: 6, y: 5 }, { x: 8, y: 7 }, { x: 10, y: 9 },
+                            { x: 3, y: 2 }, { x: 5, y: 4 }, { x: 7, y: 6 }, { x: 9, y: 8 }
+                        ],
+                        backgroundColor: '#ca8a04'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'درجة الصعوبة (1-10)' } },
+                        y: { title: { display: true, text: 'أيام التنفيذ' } }
+                    }
+                }
+            });
+
+            // 9. Bubble Chart (Impact Analysis)
+            charts.impact = new Chart(document.getElementById('impactBubbleChart'), {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'المهام الإستراتيجية',
+                        data: [
+                            { x: 20, y: 30, r: 15 }, { x: 40, y: 10, r: 10 }, { x: 15, y: 40, r: 25 },
+                            { x: 30, y: 20, r: 20 }, { x: 50, y: 30, r: 12 }, { x: 10, y: 15, r: 18 }
+                        ],
+                        backgroundColor: 'rgba(99, 102, 241, 0.6)',
+                        borderColor: '#6366f1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'الجهد المبذول' } },
+                        y: { title: { display: true, text: 'الأثر المحقق' } }
+                    }
+                }
+            });
+
+            // 10. Funnel Chart (using Horizontal Bar)
+            charts.funnel = new Chart(document.getElementById('funnelChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['تم التكليف', 'قيد الدراسة', 'قيد التنفيذ', 'مراجعة الجودة', 'مكتمل'],
+                    datasets: [{
+                        label: 'عدد المهام',
+                        data: [100, 85, 60, 45, 40],
+                        backgroundColor: [
+                            'rgba(255, 255, 255, 0.1)',
+                            'rgba(255, 255, 255, 0.2)',
+                            'rgba(255, 255, 255, 0.3)',
+                            'rgba(255, 255, 255, 0.4)',
+                            '#ca8a04'
+                        ],
+                        borderRadius: 10,
+                        barPercentage: 0.8
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 11. Heatmap Generation
+            generateHeatmap();
+
+            // 6. Comparison Chart
+            charts.comparison = new Chart(document.getElementById('comparisonChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [{
+                        label: '2026',
+                        data: performanceData['2026'].tasks,
+                        backgroundColor: '#ca8a04'
+                    }, {
+                        label: '2025',
+                        data: performanceData['2025'].tasks,
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function generateHeatmap() {
+            const container = document.getElementById('heatmapContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < 53 * 7; i++) {
+                const cell = document.createElement('div');
+                const activity = Math.random();
+                let opacity = 0.1;
+                if (activity > 0.9) opacity = 1;
+                else if (activity > 0.7) opacity = 0.6;
+                else if (activity > 0.4) opacity = 0.3;
+
+                cell.style.width = '100%';
+                cell.style.aspectRatio = '1/1';
+                cell.style.background = `rgba(202, 138, 4, ${opacity})`;
+                cell.style.borderRadius = '2px';
+                cell.title = `نشاط اليوم: ${Math.floor(activity * 100)}%`;
+                container.appendChild(cell);
+            }
+        }
+
+        function updateEmployee() {
+            const id = document.getElementById('employeeSelect').value;
+            const emp = employeeData[id];
+            document.getElementById('empName').textContent = emp.name;
+            document.getElementById('empRole').textContent = emp.role;
+            document.getElementById('empAvatar').src = emp.avatar;
+            updateData();
+        }
+
+        function updateData() {
+            const year = document.getElementById('yearSelect').value;
+            const data = performanceData[year];
+
+            // Randomize slightly for demo effect
+            const multiplier = Math.random() * 0.4 + 0.8;
+            const newData = data.tasks.map(v => Math.floor(v * multiplier));
+
+            charts.trend.data.datasets[0].data = newData;
+            charts.trend.update();
+
+            charts.comparison.data.datasets[0].data = newData;
+            charts.comparison.update();
+
+            // Update stats
+            const total = newData.reduce((a, b) => a + b, 0);
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('completedTasks').textContent = Math.floor(total * 0.92);
+
+            // Refresh Heatmap
+            generateHeatmap();
+        }
+
+        window.onload = () => {
+            initCharts();
+            filterEmployees();
+        };
+    </script>
+<script src="translator.js"></script></body>
+
+</html>

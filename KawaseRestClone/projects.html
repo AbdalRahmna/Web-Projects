@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاريعنا - كواسر الرياض</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22%23ca8a04%22>K</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="projects-page">
+
+    <!-- Top Bar -->
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-info">
+                <span><i class="fas fa-map-marker-alt"></i> الرياض مخرج 18, صناعية الفوزان, مقابل مسجد ابي بكر
+                    الصديق</span>
+                <span><i class="fas fa-phone"></i> 0536045000</span>
+            </div>
+            <div class="social-links">
+                <div class="lang-combo-wrapper">
+                    <select id="languageSelect" class="lang-combo">
+                        <option value="ar" data-flag="sa">🇸🇦 العربية</option>
+                        <option value="en" data-flag="gb">🇬🇧 English</option>
+                        <option value="fr" data-flag="fr">🇫🇷 Français</option>
+                        <option value="it" data-flag="it">🇮🇹 Italiano</option>
+                        <option value="ru" data-flag="ru">🇷🇺 Русский</option>
+                        <option value="ky" data-flag="kg">🇰🇬 Кыргызча</option>
+                    </select>
+                </div>
+                <div id="google_translate_element"></div>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.svg" alt="Kawase Logo">
+                <div class="logo-text">
+                    <h1>كواسر الرياض</h1>
+                    <p>للمقاولات المعمارية</p>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="index.html#about">من نحن</a></li>
+                    <li><a href="projects.html" class="active">مشاريعنا</a></li>
+                    <li><a href="index.html#services">خدماتنا</a></li>
+                    <li><a href="index.html#contact">اتصل بنا</a></li>
+                    <li><a href="profile.html" class="btn btn-primary"
+                            style="padding: 8px 20px; color: white !important;"><i class="fas fa-user"></i> الملف
+                            الشخصي</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Projects Hero -->
+    <section class="page-hero"
+        style="background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>إبداعاتنا المعمارية</h1>
+            <p>معرض لأبرز مشاريعنا التي نفخر بإنجازها</p>
+        </div>
+    </section>
+
+
+    <!-- Projects Gallery -->
+    <section class="projects-section">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="residential">سكني</button>
+                <button class="filter-btn" data-filter="commercial">تجاري</button>
+                <button class="filter-btn" data-filter="industrial">صناعي</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-category="commercial" data-location="الرياض - حي العليا" data-year="2023"
+                    data-client="مجموعة العليا العقارية" data-area="15,000 م²"
+                    data-description="مشروع برج العليا التجاري يتميز بتصميم عصري وواجهات زجاجية عاكسة للحرارة، مع نظام تكييف مركزي متطور ومواقف سيارات ذكية. تم استخدام أحدث تقنيات العزل الحراري لضمان كفاءة الطاقة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 1">
+                        <div class="status-badge completed">مكتمل</div>
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>برج العليا التجاري</h3>
+                                <p>واجهات زجاجية وكلادينج</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-category="residential" data-location="الرياض - حي الياسمين"
+                    data-year="2024" data-client="المهندس محمد العتيبي" data-area="800 م²"
+                    data-description="فيلا سكنية فاخرة في حي الياسمين، تم تنفيذها بأعلى معايير الجودة، تشمل أعمال التشطيبات الداخلية والخارجية والمسطحات الخضراء. تم التركيز على دمج الإضاءة الطبيعية من خلال نوافذ ألمنيوم واسعة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 2">
+                        <div class="status-badge ongoing">قيد التنفيذ</div>
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>فيلا الياسمين</h3>
+                                <p>أعمال ألمنيوم وشبابيك</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-category="industrial" data-location="الرياض - المدينة الصناعية"
+                    data-year="2022" data-client="شركة الشفاء للصناعات الدوائية" data-area="25,000 م²"
+                    data-description="إنشاء مصنع الشفاء للأدوية وفق اشتراطات هيئة الغذاء والدواء، يشمل الهياكل المعدنية المعزولة وأنظمة التهوية والتعقيم الخاصة. تم تنفيذ أسقف هنقر متطورة تضمن العزل التام.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 3">
+                        <div class="status-badge completed">مكتمل</div>
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>مصنع الشفاء</h3>
+                                <p>هياكل حديدية ومظلات</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card" data-category="residential"
+                    data-description="مجمع سكني متكامل يحتوي على 20 وحدة سكنية، مع حدائق مشتركة ونادي رياضي، تم تصميم المداخل والأبواب بطابع معماري حديث.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 4">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>مجمع النرجس السكني</h3>
+                                <p>أبواب ومداخل رئيسية</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card" data-category="commercial"
+                    data-description="مركز أعمال متطور يضم مكاتب إدارية وقاعات اجتماعات، تم استخدام قواطع زجاجية عازلة للصوت لتوفير بيئة عمل هادئة ومنتجة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 5">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>مركز الأعمال المتقدم</h3>
+                                <p>قواطع زجاجية ومكاتب</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card" data-category="industrial"
+                    data-description="مستودعات لوجستية ضخمة في الخرج، تتميز بأسقف هنقر عالية الارتفاع مع عزل حراري ومائي متكامل وأنظمة مكافحة حريق متطورة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 6">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>مستودعات الخرج</h3>
+                                <p>أسقف هنقر وعزل</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 (Residential) -->
+                <div class="project-card" data-category="residential"
+                    data-description="قصر خاص في حي حطين، يتميز بتصاميم كلاسيكية حديثة، مع حدائق خارجية ومسابح، وتنفيذ أعمال الديكور الداخلي بأعلى مستويات الفخامة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 7">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>قصر حطين الفاخر</h3>
+                                <p>تشطيبات فاخرة ومسابح</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 (Commercial) -->
+                <div class="project-card" data-category="commercial"
+                    data-description="مجمع مطاعم وكافيهات (بوليفارد) في شمال الرياض، تصميم مفتوح وعصري يجذب الزوار، مع اهتمام خاص بالإضاءة والمسطحات الخضراء.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 8">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>بوليفارد الرياض</h3>
+                                <p>مجمع مطاعم مفتوح</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 (Industrial) -->
+                <div class="project-card" data-category="industrial"
+                    data-description="محطة توليد طاقة فرعية، تم تنفيذ الأعمال المدنية والإنشائية وفق معايير السلامة العالمية، مع غرف تحكم معزولة ومحصنة.">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Project 9">
+                        <div class="project-overlay">
+                            <div class="project-info">
+                                <h3>محطة الطاقة</h3>
+                                <p>أعمال خرسانية وبنية تحتية</p>
+                                <a href="#" class="btn btn-secondary btn-sm">التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End of Gallery -->
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>كواسر الرياض</h2>
+                    <p>شريكك الموثوق في المقاولات المعمارية.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="projects.html">مشاريعنا</a></li>
+                        <li><a href="index.html#services">خدماتنا</a></li>
+                        <li><a href="index.html#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>تابعنا</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 كواسر الرياض للمقاولات المعمارية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content project-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="Project Image">
+                    <div class="modal-badge" id="modalCategory"></div>
+                </div>
+                <div class="modal-info-container">
+                    <h2 id="modalTitle"></h2>
+                    <div class="project-meta-grid">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>الموقع:</strong>
+                                <span id="modalLocation"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>السنة:</strong>
+                                <span id="modalYear"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <strong>العميل:</strong>
+                                <span id="modalClient"></span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div>
+                                <strong>المساحة:</strong>
+                                <span id="modalArea"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-description-section">
+                        <h3>وصف المشروع</h3>
+                        <p id="modalDescription"></p>
+                    </div>
+                    <div class="modal-specs-section">
+                        <h3>المواصفات الفنية</h3>
+                        <ul id="modalSpecs">
+                            <li><i class="fas fa-check"></i> استخدام ألمنيوم قطاع خاص عالي الجودة</li>
+                            <li><i class="fas fa-check"></i> زجاج مزدوج عازل للصوت والحرارة</li>
+                            <li><i class="fas fa-check"></i> دهانات مقاومة للعوامل الجوية</li>
+                        </ul>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="index.html#contact" class="btn btn-primary">طلب استشارة مماثلة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ar',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                includedLanguages: 'ar,en,ru,ky,fr,it'
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="script.js"></script>
+<script src="translator.js"></script></body>
+
+</html>
